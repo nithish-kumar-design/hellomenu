@@ -1,4 +1,4 @@
-﻿# Cravely
+﻿# Cravely (hellomenu)
 
 A reel-style restaurant menu: swipe sideways for categories, up and down for dishes, save dishes to a list.
 
