@@ -1,46 +1,514 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cravely</title>
+<meta name="theme-color" content="#140D0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140D0A'/%3E%3Cpath d='M22 14h20v38l-10-8-10 8z' fill='%23FFD24A'/%3E%3C/svg%3E">
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+/* Scroll-driven motion: CSS only, opacity and transform only, no scripts while scrolling. Progressive enhancement: browsers without animation-timeline just show the static screen. */
+@keyframes fxPhoto{0%{transform:translateY(12%) scale(.86);opacity:.2}40%,60%{transform:none;opacity:1}100%{transform:translateY(-12%) scale(.86);opacity:.2}}
+@keyframes fxText{0%{transform:translateY(28px);opacity:0}40%,60%{transform:none;opacity:1}100%{transform:translateY(-28px);opacity:0}}
+@keyframes fxBd{0%{transform:translateY(-6%)}100%{transform:translateY(6%)}}
+@keyframes fxCat{0%{transform:translateX(14%);opacity:0}40%,60%{transform:none;opacity:1}100%{transform:translateX(-14%);opacity:0}}
+@supports (animation-timeline: view()) {
+.fxd{view-timeline:--dish block}
+.fxc{view-timeline:--cat inline}
+.fx-photo{animation:fxPhoto linear both;animation-timeline:--dish}
+.fx-text{animation:fxText linear both;animation-timeline:--dish}
+.fx-bd{animation:fxBd linear both;animation-timeline:--dish}
+.fx-cat{animation:fxCat linear both;animation-timeline:--cat}
+}
+/* Responsive layouts. Compact: short phones. Landscape: phone held sideways. */
+@container (max-height: 690px) {
+.rc{padding-top:108px!important}
+.rl{gap:8px!important}
+.rll{display:none!important}
+.rl button{width:48px!important;min-height:48px!important}
+.iz{--nm:var(--nmc)!important;height:calc(150px + max(16px, env(safe-area-inset-bottom, 0px)))!important;padding-bottom:max(16px, env(safe-area-inset-bottom, 0px))!important;gap:4px!important}
+.iz .nm{-webkit-line-clamp:var(--ncl)!important}
+.iz .pr{font-size:clamp(19px, 6cqw, 24px)!important}
+.iz .mt{font-size:11px!important}
+.iz .ds{-webkit-line-clamp:1!important;font-size:13px!important}
+}
+@container (max-height: 600px) {
+.rc{padding-top:100px!important}
+.rl button{width:44px!important;min-height:44px!important}
+.iz{height:calc(144px + max(12px, env(safe-area-inset-bottom, 0px)))!important;padding-bottom:max(12px, env(safe-area-inset-bottom, 0px))!important}
+}
+@container (max-height: 520px) and (min-aspect-ratio: 5/4) {
+.fx-cat{flex-direction:row!important;width:min(100%,900px)!important;padding-top:calc(env(safe-area-inset-top, 0px) + 88px)!important}
+.pz{flex:1 1 0!important}
+.rc{flex:none!important;width:min(52%,420px)!important;padding-top:12px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+.rl{position:static!important;flex-direction:row!important;align-self:flex-start!important;margin:0 0 4px 12px!important;gap:8px!important;order:1}
+.rll{display:none!important}
+.rl button{width:48px!important;min-height:48px!important}
+.iz{order:2;height:auto!important;max-height:100%;--nm:var(--nmc)!important;padding-bottom:8px!important}
+.iz .nm{-webkit-line-clamp:3!important}
+.iz .pr{font-size:22px!important}
+}
+@keyframes rise{0%{transform:translateY(26px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes settle{0%{transform:scale(1.16);opacity:.4}100%{transform:scale(1.04);opacity:1}}
+@keyframes lift{0%{transform:scale(.93) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+.cv-anim section:not(.live) .fx-t1,.cv-anim section:not(.live) .fx-t2,.cv-anim section:not(.live) .fx-t3,.cv-anim section:not(.live) .fx-t4{opacity:0}
+.cv-anim section.live .fx-t1{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.cv-anim section.live .fx-t2{animation:rise .5s cubic-bezier(.2,.8,.2,1) .07s both}
+.cv-anim section.live .fx-t3{animation:rise .5s cubic-bezier(.2,.8,.2,1) .14s both}
+.cv-anim section.live .fx-t4{animation:rise .5s cubic-bezier(.2,.8,.2,1) .21s both}
+.cv-anim section.live .fx-img{animation:settle .8s cubic-bezier(.2,.8,.2,1) both}
+.cv-anim section.live .fx-ph{animation:lift .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(0);opacity:0}14%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.35);opacity:1}28%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.9)}42%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.08)}56%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}78%{transform:translate(-50%,-62%) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(-50%,-110%) rotate(var(--r)) scale(.8);opacity:0}}
+.burst{position:absolute;left:0;top:0;animation:burst .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes spk{0%{transform:translate(-50%,-50%) scale(0);opacity:0}20%{opacity:1;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45)) scale(1)}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+.spk{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;animation:spk .6s ease-out var(--d) both}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
+.bump{animation:bump .32s ease-out}
+.rl button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out}
+.rl button:active{transform:scale(.86)}
+#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tabs button:active{transform:scale(.92)}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease-out}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheetUp{animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fadeIn{animation:fadeIn .2s ease-out}
+@media (prefers-reduced-motion: reduce){.fx-photo,.fx-text,.fx-bd,.fx-cat,.fx-t1,.fx-t2,.fx-t3,.fx-t4,.fx-img,.fx-ph,.pop,.burst,.spk,.bump,.sheetUp,.fadeIn{animation:none!important}.rl button:active,#tabs button:active{transform:none}}
+</style>
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+<style>html,body{margin:0;height:100%;background:#0b0705}#app{height:100%;position:relative;overflow:hidden;max-width:430px;margin:0 auto;container-type:size}</style><script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
+</head><body><div id="app"></div>
+<script>
+const TPL="\r\n\r\n<div style=\"position:relative;width:100%;height:100dvh;overflow:hidden;background:#140D0A;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;color:#fff\">\r\n\r\n<sc-if value=\"{{isReel}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div id=\"reel-pager\" data-ref=\"{{setPager}}\" data-on-Scroll=\"{{onPager}}\" data-on-PointerDown=\"{{pDown}}\" data-on-PointerMove=\"{{pMove}}\" data-on-PointerUp=\"{{pUp}}\" data-on-PointerCancel=\"{{pUp}}\" data-on-ClickCapture=\"{{pClick}}\" class=\"noscroll\" style=\"cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain\">\r\n<sc-for list=\"{{panels}}\" as=\"p\" hint-placeholder-count=\"2\">\r\n<div class=\"noscroll fxc\" style=\"flex:none;width:100%;height:100%;container-type:size;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;scroll-snap-type:y mandatory;overscroll-behavior-y:contain\">\r\n<sc-for list=\"{{p.dishes}}\" as=\"d\" hint-placeholder-count=\"2\">\r\n<section class=\"fxd\" data-on-Click=\"{{d.tap}}\" style=\"touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;height:100%;scroll-snap-align:start;overflow:hidden;background:{{d.bg}}\">\r\n<sc-if value=\"{{d.hasPhoto}}\" hint-placeholder-val=\"{{ true }}\"><img class=\"fx-bd\" src=\"{{d.thumb}}\" alt=\"\" aria-hidden=\"true\" style=\"position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(10px) saturate(1.3) brightness(.5)\"><div style=\"position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.25) 45%,rgba(0,0,0,.7))\"></div></sc-if>\r\n<div class=\"fx-cat\" style=\"position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:min(100%,560px);padding:calc(env(safe-area-inset-top, 0px) + 96px) 0 0;display:flex;flex-direction:column;box-sizing:border-box\">\r\n<div class=\"pz\" style=\"position:relative;flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;padding:8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px))\">\r\n<sc-if value=\"{{d.hasPhoto}}\" hint-placeholder-val=\"{{ true }}\"><div class=\"fx-photo\" style=\"width:min(100cqw,100cqh,520px);aspect-ratio:1/1;border-radius:24px;overflow:hidden;position:relative;background:{{d.bg}};box-shadow:0 14px 40px rgba(0,0,0,.45)\"><img class=\"fx-img\" src=\"{{d.img}}\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)\"></div></sc-if>\r\n<sc-if value=\"{{d.noPhoto}}\" hint-placeholder-val=\"{{ false }}\"><div class=\"fx-photo\" style=\"width:min(78cqw,78cqh,420px);aspect-ratio:1/1\"><svg class=\"fx-ph\" viewBox=\"0 0 200 200\" style=\"width:100%;height:100%\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"104\" cy=\"100\" r=\"52\"/><circle cx=\"104\" cy=\"100\" r=\"34\"/><path d=\"M22 52v26M30 52v26M38 52v26M22 78a8 8 0 0 0 16 0M30 86v66\"/><path d=\"M174 52c-14 8-14 46 0 54v46\"/></svg></div></sc-if>\r\n\r\n</div>\r\n<div class=\"rc\" style=\"flex:none;position:relative;padding-top:136px\">\r\n<div class=\"fx-text rl\" style=\"position:absolute;top:0;right:calc(max(16px, env(safe-area-inset-right, 0px)) - 12px);display:flex;flex-direction:column;align-items:center;gap:14px\"><button aria-label=\"{{d.wishLabel}}\" aria-pressed=\"{{d.wished}}\" data-on-Click=\"{{d.wish}}\" style=\"width:56px;min-height:56px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))\"><svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" aria-hidden=\"true\"><g class=\"{{d.pop}}\" style=\"transform-box:fill-box;transform-origin:center\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"{{d.wishFill}}\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g></svg><span class=\"rll\" style=\"font-size:11px;font-weight:600;line-height:1.1\">{{d.wishText}}</span></button><button aria-label=\"{{listAria}}\" data-on-Click=\"{{openCart}}\" style=\"width:56px;min-height:56px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))\"><span style=\"position:relative;display:inline-flex;width:32px;height:32px\"><svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" aria-hidden=\"true\"><g class=\"{{bumpClass}}\" style=\"transform-box:fill-box;transform-origin:center\"><path d=\"M9 4h6v3H9zM7 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1M9 12h6M9 16h4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg><sc-if value=\"{{hasCount}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" class=\"cbadge {{bumpClass}}\" style=\"position:absolute;top:-8px;right:-11px;min-width:22px;height:22px;box-sizing:border-box;padding:0 6px;border-radius:11px;background:#FFD24A;color:#231A12;font-size:13px;font-weight:800;line-height:22px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px rgba(20,13,10,.85),0 3px 8px rgba(0,0,0,.4);pointer-events:none\">{{countBadge}}</span></sc-if></span><span class=\"rll\" style=\"font-size:11px;font-weight:600;line-height:1.1\">{{listCountLabel}}</span></button></div>\r\n<div class=\"iz\" dir=\"{{d.dir}}\" style=\"--nm:{{d.nm}};--nmc:{{d.nmc}};--ncl:{{d.ncl}};box-sizing:border-box;flex:none;height:calc(196px + max(20px, env(safe-area-inset-bottom, 0px)));padding:8px max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px\">\r\n<span class=\"mt fx-t1\" role=\"img\" aria-label=\"{{d.dietLabel}}\" style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:rgba(255,255,255,.85)\"><span aria-hidden=\"true\" style=\"flex:none;width:14px;height:14px;border:2px solid {{d.dietColor}};border-radius:3px;display:flex;align-items:center;justify-content:center;box-sizing:border-box\"><span style=\"width:6px;height:6px;border-radius:50%;background:{{d.dietColor}}\"></span></span>{{d.dietShort}}</span>\r\n<span class=\"nm fx-t2\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:var(--nm);line-height:1.2;text-align:start;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden\">{{d.name}}</span>\r\n<sc-if value=\"{{d.hasPrice}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"pr fx-t3\" style=\"font-weight:800;font-size:clamp(24px, 7cqw, 30px);line-height:1.2;color:#FFD24A;white-space:nowrap;font-variant-numeric:tabular-nums;unicode-bidi:isolate\">{{d.priceText}}</span></sc-if>\r\n<sc-if value=\"{{d.hasSub}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"ds fx-t4\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-size:14px;line-height:1.4;text-align:start;color:rgba(255,255,255,.82);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{d.sub}}</span></sc-if>\r\n</div>\r\n</div>\r\n</div>\r\n<sc-if value=\"{{d.bursting}}\" hint-placeholder-val=\"{{ false }}\"><div aria-hidden=\"true\" style=\"position:absolute;left:{{d.bx}}px;top:{{d.by}}px;width:0;height:0;pointer-events:none\"><svg class=\"burst\" viewBox=\"0 0 24 24\" width=\"124\" height=\"124\" style=\"--r:{{d.br}}deg\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" style=\"filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))\"/></svg><i class=\"spk\" style=\"--dx:79px;--dy:33px;--d:0ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:24px;--dy:57px;--d:12ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-33px;--dy:79px;--d:24ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:-57px;--dy:24px;--d:36ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-79px;--dy:-33px;--d:48ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:-24px;--dy:-57px;--d:60ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:33px;--dy:-79px;--d:72ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:57px;--dy:-24px;--d:84ms;background:#fff\"></i></div></sc-if>\r\n</section>\r\n</sc-for>\r\n</div>\r\n</sc-for>\r\n</div>\r\n</sc-if>\r\n\r\n<div style=\"position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top, 0px) + 8px) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;background:{{headerBg}};color:{{ink}}\">\r\n<div style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:14px;height:20px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)\">\r\n<span dir=\"auto\" style=\"flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:700;font-size:15px;line-height:20px;letter-spacing:.005em\">{{restName}}</span>\r\n<span role=\"status\" aria-label=\"{{posAria}}\" style=\"flex:none;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:rgba(255,255,255,.72);white-space:nowrap\"><b style=\"font-weight:800;font-size:15px;color:#fff\">{{posNum}}</b> / {{posTotal}}</span>\r\n</div>\r\n<div aria-hidden=\"true\" style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px\"><div style=\"height:2px;border-radius:1px;background:rgba(255,255,255,.28);overflow:hidden\"><div style=\"height:100%;width:{{posPct}}%;background:#fff;border-radius:1px;transition:width .25s ease-out\"></div></div></div>\r\n<div id=\"tabs\" class=\"noscroll\" style=\"flex:none;width:min(100%,560px);display:flex;gap:8px;overflow-x:auto\">\r\n<sc-for list=\"{{chips}}\" as=\"c\" hint-placeholder-count=\"4\">\r\n<button data-on-Click=\"{{c.pick}}\" aria-pressed=\"{{c.active}}\" style=\"flex:none;height:44px;padding:0 18px;border-radius:22px;border:0;font-size:15px;font-weight:600;transition:background-color .2s,color .2s,transform .1s ease-out;{{c.style}}\">{{c.label}}</button>\r\n</sc-for>\r\n</div>\r\n</div>\r\n\r\n<sc-if value=\"{{sheet}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div class=\"fadeIn\" style=\"position:absolute;inset:0;z-index:10;background:rgba(10,6,4,.6)\">\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"position:absolute;inset:0;border:0;background:transparent\"></button>\r\n<div class=\"sheetUp\" style=\"position:absolute;left:0;right:0;bottom:0;max-height:82%;display:flex;flex-direction:column;background:#FBF6EE;color:#231A12;border-radius:26px 26px 0 0;overflow:hidden\">\r\n\r\n<div style=\"flex:none;display:flex;align-items:center;gap:8px;padding:18px max(20px, env(safe-area-inset-right, 0px)) 8px max(20px, env(safe-area-inset-left, 0px))\">\r\n<div style=\"flex:1;min-width:0;display:flex;flex-direction:column\"><div style=\"display:flex;align-items:center;gap:10px\"><span style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:800;font-size:26px;line-height:1.2\">My list</span><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" style=\"min-width:28px;height:28px;box-sizing:border-box;padding:0 8px;border-radius:14px;background:#FFD24A;color:#231A12;font-size:16px;font-weight:800;line-height:28px;text-align:center;font-variant-numeric:tabular-nums\">{{countBadge}}</span></sc-if></div><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span style=\"font-size:14px;color:#6B5D4D\">{{countText}}</span></sc-if></div>\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><button data-on-Click=\"{{clearAll}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;border-radius:22px;background:transparent;color:#6B5D4D;font-size:15px;font-weight:600\">Clear</button></sc-if>\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #E6DAC6\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#231A12\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n\r\n<sc-if value=\"{{noLines}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div style=\"flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:28px max(24px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px))\">\r\n<svg viewBox=\"0 0 24 24\" width=\"44\" height=\"44\" aria-hidden=\"true\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"none\" stroke=\"#8A7B68\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>\r\n<span style=\"font-weight:700;font-size:18px\">Your list is empty</span>\r\n<span style=\"font-size:15px;line-height:1.4;color:#6B5D4D\">Tap Save on any dish to add it here.</span>\r\n<button data-on-Click=\"{{closeCart}}\" style=\"margin-top:8px;height:52px;padding:0 28px;border-radius:26px;border:0;background:#231A12;color:#fff;font-size:16px;font-weight:700\">Browse the menu</button>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div class=\"noscroll\" style=\"flex:1;min-height:0;overflow-y:auto;padding:0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px))\">\r\n<sc-for list=\"{{lines}}\" as=\"l\" hint-placeholder-count=\"3\">\r\n<div dir=\"{{l.dir}}\" style=\"display:flex;align-items:center;gap:4px;min-height:60px;border-bottom:1px solid #EADFCB\">\r\n<button aria-label=\"{{l.goLabel}}\" data-on-Click=\"{{l.go}}\" style=\"flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 0;border:0;background:transparent;color:#231A12;text-align:start\">\r\n<span role=\"img\" aria-label=\"{{l.dietLabel}}\" style=\"flex:none;width:16px;height:16px;border:2px solid {{l.dietColor}};border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box\"><span style=\"width:7px;height:7px;border-radius:50%;background:{{l.dietColor}}\"></span></span>\r\n<span style=\"flex:1;min-width:0;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{l.name}}</span>\r\n<span style=\"flex:none;font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums\">{{l.priceText}}</span>\r\n</button>\r\n<button aria-label=\"{{l.removeLabel}}\" data-on-Click=\"{{l.remove}}\" style=\"flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#6B5D4D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n</sc-for>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasUndo}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div role=\"status\" aria-live=\"polite\" class=\"fadeIn\" style=\"flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));padding:0 4px 0 16px;min-height:44px;border-radius:22px;background:#231A12;color:#fff;font-size:14px;font-weight:600\"><span style=\"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">{{undoText}}</span><button data-on-Click=\"{{undoRemove}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;background:transparent;color:#FFD24A;font-size:14px;font-weight:700\">Undo</button></div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div style=\"flex:none;padding:14px max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));display:flex;flex-direction:column;gap:12px\">\r\n<div style=\"display:flex;align-items:baseline;justify-content:space-between;gap:12px\"><span style=\"font-size:15px;font-weight:600;color:#6B5D4D\">{{totalLabel}}</span><span style=\"font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums\">{{totalText}}</span></div>\r\n<button data-on-Click=\"{{closeCart}}\" style=\"width:100%;height:56px;border-radius:28px;border:0;background:#231A12;color:#fff;font-size:17px;font-weight:700\">Keep browsing</button>\r\n<span style=\"text-align:center;font-size:12px;color:#6B5D4D\">Made with <strong style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:800;color:#231A12\">Cravely</strong></span>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n";
+class DCLogic{ setState(o){this.state={...this.state,...o};this.__q();} }
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/hellomenu/">
+const D = [
+  { id: 'pt', diet: 'veg', photo: true, img: 'img/pt.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIDBAUG/8QAJhAAAgEDAgYCAwAAAAAAAAAAAQIDAAQREiEFEzFBUYFhcSIykf/EABgBAAIDAAAAAAAAAAAAAAAAAAECAAME/8QAHBEAAQQDAQAAAAAAAAAAAAAAAAECEVESITFh/9oADAMBAAIRAxEAPwCywiHD7VIeaWUMzlm2IqE3CTfMLlJsIcsoM34k+cZxWyGCOdrqGTOVh1L275zv6rz9xePg2RYyKX1SFRgaceT3xWdXQWxvwjxRJJbtlaYJoUZYgnPj7+6V176ESm0e1VY8WysSW2jUHYt84pTQ2gZLZxY76SDSDI/NAKhjudz0+Rg4qyDikCWkttLZ2yrqyZAX1lvfT+0pUCvDPPdwixMPPOJnGsgn9VGwHulKUwp//9k=', kind: 'plate', name: "Paneer Tikka", sub: "Charred paneer with mint chutney", price: 260, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
+  { id: 'c65', diet: 'nonveg', photo: true, img: 'img/c65.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEBv/EACoQAAEDAgQEBgMAAAAAAAAAAAECAwQAEQUSEyEUIjFBBhUjMlGRYXGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgME/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACESH/2gAMAwEAAhEDEQA/ALD096K7ocadRYKxuLgdyayuY1KK9JMhzMLblNgb/upMHDjFizJxbVHc0syAs5iBf7qQ86VueqAMxI9xUD13A6/VZ+p5XyDVMWXI1iH31JK7qBIvcW3t+aVnlOqkeGQ4+QVtSQ01y22sbilII19bsnjG9O77RRuVJ5SLbg1zs7ypuU9rKxCM5m5mQ0FZR8IVf+ntSlNIZWwzMR4wx2G2izDYB0m1KzKJPVSj3JpSlBqZv//Z', kind: 'plate', name: "Chicken 65", sub: "Spicy fried chicken with curry leaves", price: 280, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
+  { id: 'hbk', diet: 'veg', photo: true, img: 'img/hbk.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAgb/xAApEAACAQIEBQMFAAAAAAAAAAABAgMABBESIVEFIjFBYRMzcQYUFdHh/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAECA//EABkRAQACAwAAAAAAAAAAAAAAAAABEQIhMf/aAAwDAQACEQMRAD8A9RNxJYY25lYjE6HlX9mon5S4Ny6OwYMMfSlIUD42rIl0l9ZStE3tBmJIwI7Y+f7UyG6t476SSWNyNUx6gHTUA9awyzm9LqlD6k9S+tIUitvbYSFSedO2+oO9Km8Vv1f7ae1zQsoIQkFWcbjxjprSnGxHHcfFBCHkSAkZQiiM4BBj5xxHXQ71lnubRlikWzhVwSciSNrr1Zdvg0pTVLFxS6W6vTcPLJI+QKcyZddlXsopSlNPH//Z', kind: 'plate', name: "Hara Bhara Kebab", sub: "", price: 220, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
+  { id: 'ffs', diet: 'nonveg', photo: false, kind: 'plate', name: "Crispy Fish Fingers with Tartare Dip", sub: "Golden fried fish strips, tartare and lemon", price: 310, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
+  { id: 'pkp', diet: 'veg', photo: true, img: 'img/pkp.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUDBAL/xAAmEAACAQMEAQMFAAAAAAAAAAABAgMABBESEyFBBSIxcSNRYYHR/8QAFwEAAwEAAAAAAAAAAAAAAAAAAQIDBP/EABoRAQEBAAMBAAAAAAAAAAAAAAEAAgMRMSH/2gAMAwEAAhEDEQA/ALUvmhYSz310DbpIANtfVI56GOjUO689fu0rwWKojHP1G1N78e3WfYVy+RmUXVo7ZZVRyvI5b5PeKxuJ3OhZJDKzsH1A5ZeMAYAx181n1yOXorGBPt6iBuY3YyyPuDLCNttge+D1noGlT5pjnAAXU+VaNyeABn+UqmdKdyOAbbfMtumSNa+pQfvU971oc6EmV24ZtQOf3jIpSgg+zdp5c1vJI1xuaQMcBQOAPxSlKLAv/9k=', kind: 'plate', name: "Chilli Paneer Dry", sub: "Indo-Chinese style, tossed with capsicum", price: null, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
+  { id: 'tos', diet: 'veg', photo: true, img: 'img/tos.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIFBgME/8QAJhAAAgEDAwMEAwAAAAAAAAAAAQIDAAQRBRIhMVFhExRxsTNB0f/EABYBAQEBAAAAAAAAAAAAAAAAAAIEAP/EABoRAAIDAQEAAAAAAAAAAAAAAAABAgMhMRH/2gAMAwEAAhEDEQA/ANdPclcpGAX6bQeE/p81Txtbe7kkDIZ5VCuu/LcdOO9ReV53uIbYussSFSGQjdwCNtVqRwJaqVMQO0ly2d+7x5zUls2uldVaksIa5cmCyljjgEplATcB+NR27ZpXLWJUluvRkC+ssKGUkDKsR94xSspeBcF6e3TNXh1C3ETPsY4CknBU/oE/Rqt1PULuK6ZLOWCV4+HnMKkhvBPX5pSm3gVjwzNzK6GRTI0kshzKxOST896UpTXAPp//2Q==', kind: 'plate', name: "Tomato Soup", sub: "", price: 120, cat: 'Soups', bg: '#1F4A4A', glow: '#476A6A' },
+  { id: 'scs', diet: 'veg', photo: true, img: 'img/scs.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUCAwQG/8QAJhAAAgICAQMDBQEAAAAAAAAAAQIDBAARQQUSIRMxUSJhkbHB4f/EABcBAQEBAQAAAAAAAAAAAAAAAAIDAQT/xAAZEQEBAQEBAQAAAAAAAAAAAAABAAIRITH/2gAMAwEAAhEDEQA/AOypVswCCtJCk9ZW7xK7EMp58fGVm6zDEx7q9js5cR7XMK06zxzNplcldq3uq+f7mqh67XpvWLCMHeh4UjZ/PBzk1tNcKvPKzFOksCyQSBkYeD7j/MZIMViu5WnKkaPMGK9u9jkD4HzjLZ06OxQG8rent1LqWKsreF0G1sMPuORndT651CcDuqwRjl/q/WMYXJr6SFK30+WZoGlm2JJDsA8DgYxjE2F//9k=', kind: 'plate', name: "Sweet Corn Soup", sub: "Creamy corn with pepper", price: 130, cat: 'Soups', bg: '#1F4A4A', glow: '#476A6A' },
+  { id: 'cmu', diet: 'veg', photo: false, kind: 'plate', name: "Cream of Mushroom", sub: "", price: 150, cat: 'Soups', bg: '#1F4A4A', glow: '#476A6A' },
+  { id: 'sam', diet: 'veg', photo: true, img: 'img/sam.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAgb/xAAmEAACAQMCBQUBAAAAAAAAAAABAgMABBEhYQUSEzFRIkFxgZGh/8QAGAEAAgMAAAAAAAAAAAAAAAAAAgMAAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIRITH/2gAMAwEAAhEDEQA/APWXNyhL4fJB9TY77CpV1IqKzO4hw4yOUsxJGgwNq5sxO9uJJDmYguAx30z9fyovElkgZp5bhJJmy3TQ58+/bJ7YrNOVSobGNrDbeiYQqsNyehJ6lDKHT6yNPilYra/EnA7gSkdZJUaMg6HJAOP00qO1wtb0tpLM19M8RDgJzYI0wPb8NSLmbhLSs8sV7GwYhoo1DLkeDnalKZOsBj0wzSrfXK9K1FpbIeZYycu58sdvFKUpb1hrD//Z', kind: 'plate', name: "Samosa", sub: "Two crisp pastries with potato filling", price: 60, cat: 'Snacks', bg: '#5A3A1F', glow: '#775D47' },
+  { id: 'cut', diet: 'veg', photo: true, img: 'img/cut.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMFBgT/xAAlEAACAQMDBAIDAAAAAAAAAAABAgMABBEFEiETIjFRQWFicbH/xAAWAQEBAQAAAAAAAAAAAAAAAAADAgT/xAAbEQEAAwEAAwAAAAAAAAAAAAABAAIRMQMSIf/aAAwDAQACEQMRAD8A2kgV161x2IAdiE42j2a4H1G1UMCenHGuSzdoApetLcRShsqAx7gc5AGQcVknkSUO0hk2SDCB3AB/I/P6+6y+S6WCPSp67LXW5pZbASWtxtjJ3LJFzvHqlVenzTW9pNDM6GNY+oijyp3gY555z/KVK5yXUHk0ckshKTQgs24KeOMfOfVUOppY3NzI6Lc7VwrG2CurEeiSKUpb82HQ+5I1WW7ZFEBgtlIZt+C8hHjOPA+qUpWdVjgE/9k=', kind: 'plate', name: "Veg Cutlet", sub: "", price: 90, cat: 'Snacks', bg: '#5A3A1F', glow: '#775D47' },
+  { id: 'pak', diet: 'veg', photo: true, img: 'img/pak.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQDBf/EACwQAAIBAwMABwkAAAAAAAAAAAECAwAEERIhMQUUQWFxkcETFSMkMlGBsfH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAwQC/8QAGREAAwEBAQAAAAAAAAAAAAAAAAERAiED/9oADAMBAAIRAxEAPwCqXpfpaKPJe2KklVYx5kb8A6T48VIl9LKlxBOUMcgzLJPqDaj9/wCYGMVoL2OOGNETVKFwGYHHh5elQ3srXKJJ8JI5BmMlirNp4GN9+3fmo/TbssKcZUsJLiJ45omRWFqqFFkXkHBwc9o5waVXblnsmtvZlptQ0sDgb8Lvzjc+dKZlVdMvXeHPu75Lhfl42KKuHDjAk37uMfus/esaiQdVbU+kEZAAx3jelKHhME2uHX6Hga6j6xKFQPlYokP0jjPj6ClKUxJQW2f/2Q==', kind: 'plate', name: "Pakora Platter", sub: "A generous mixed platter of crispy onion, potato, spinach and paneer pakoras, fried fresh to order in cold-pressed oil and served piping hot with mint chutney, tamarind sauce, fried green chillies and a wedge of lemon. Perfect for sharing between two or three people on a rainy evening.", price: 160, cat: 'Snacks', bg: '#5A3A1F', glow: '#775D47' },
+  { id: 'dos', diet: 'veg', photo: true, img: 'img/dos.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUBAgME/8QAKhAAAQMCBAUDBQAAAAAAAAAAAQIDBAARBRIhMRMUUWGhFSJBI3GxwdH/xAAYAQACAwAAAAAAAAAAAAAAAAACBAABA//EABsRAAIDAQEBAAAAAAAAAAAAAAECAAMREjEh/9oADAMBAAIRAxEAPwCdheG8+6eJmCLE+0AnTt871mdDajzHIjSw4hASoqt7tRe3b7VvEwxWQSnJfCac1RwicwH6rqiNFjXLTN3SblxxWZRPWkbbwNUexqupmOnyRJ8JbLKpLY+gF5PH90pVrHHj6U4h3dQJSPH5IpWtTF10wXHLYJPiYnyySy8grZJuOqT2r1KxmIhOZCU5htmJPgClKhpRjpEvtgMBkTEJ7k1etwm4JJ0Jttp8AdKUpRgZ8gCf/9k=', kind: 'plate', name: "Masala Dosa", sub: "Crisp rice crepe with spiced potato, sambar and two chutneys", price: 140, cat: 'Snacks', bg: '#5A3A1F', glow: '#775D47' },
+  { id: 'mmo', diet: 'veg', photo: true, img: 'img/mmo.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEBv/EACYQAAEDAwMEAgMAAAAAAAAAAAECAwQAESEFEjETIkFhFYGRwdH/xAAXAQEBAQEAAAAAAAAAAAAAAAABAAME/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECETEh/9oADAMBAAIRAxEAPwDsJEoxIi3nHkbzbuCTj0KlKf6g3Bt1B5Cja/8AahSdX+akFqOT0GVArKhzfyfWKtNjtTfd2jcbDaE44N83rmcmbUkZZOpBLvTkdjqBcgZB92pUjX3A5qqUtuhJS0lDmPOcfgilKsWkZSy7CcEuGuxtyM/RHkVrk6nqyI7CUtsIW/hKm0kquc4vilKo90JcwluxTCmdOWpKnCQVKUu1755/dKUqcbegf//Z', kind: 'plate', name: "Steamed Veg Momos", sub: "Six pieces with fiery red chilli dip", price: null, cat: 'Snacks', bg: '#5A3A1F', glow: '#775D47' },
+  { id: 'gsa', diet: 'veg', photo: true, img: 'img/gsa.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAwb/xAAmEAACAQMDAwQDAAAAAAAAAAABAgMABBEFEiExQVEUIiORYXGB/8QAGAEAAgMAAAAAAAAAAAAAAAAAAQIAAwT/xAAaEQADAQEBAQAAAAAAAAAAAAAAAQIRQRIh/9oADAMBAAIRAxEAPwDZ02KKxjlMrGZCd2WJG2us2rWMIDNaMY+m9SSB9GpJSDp0z7gU4cqp9wXoc/2sYMDOpjjgYuAAQO36rNVufiLFKZ6S4uYCNqWSuW4Hylc/dKxL+Y2FhbB7lGcMWWQtkEZ458ZzSm9MCnSJ9cto9sltcqZFOcFTtIPUHjkVMNftUlWRLOMTAHJE7bDnyMZx+M0pRzgc6R6te+ttWaWYSzs4JCrgKAOAB2ApSlRMZo//2Q==', kind: 'plate', name: "Garden Salad", sub: "", price: 110, cat: 'Salads', bg: '#2F4A1F', glow: '#546A47' },
+  { id: 'grs', diet: 'veg', photo: true, img: 'img/grs.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAIDAAAAAAAAAAAAAAAAAAQFAQID/8QAKBAAAQMCBAYCAwAAAAAAAAAAAQIDEQAEBRIhMRQiMkFxgRNCUZGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAaEQACAwEBAAAAAAAAAAAAAAAAAQIhQREx/9oADAMBAAIRAxEAPwC4cxXiMOVcJ4hYzZYbyoX6GxrNrjtnkbQ4+ptY6gqTHkgRNVSfnaw0FtYFuu1SUo+xVuoj1P7om6tUWbqEoc4gkjIiEyZO/bKO8wZn81KVMorRo3i9wleJvOtLWeXlQeoTAPiKV0t37a2ZYglRWz9eUjXTv/aUa0SrwhsXLKsOSyq4U2tiFJUZlOkGKpbu9LbonhFpXqVgKgmdZTMTtSlPAaSrXFLdkkrvm1lfXmaJI8dht67UpSi49Gnw/9k=', kind: 'plate', name: "Greek Salad", sub: "Feta, olives, cucumber and tomato", price: 180, cat: 'Salads', bg: '#2F4A1F', glow: '#546A47' },
+  { id: 'cae', diet: 'nonveg', photo: false, kind: 'plate', name: "Chicken Caesar Salad", sub: "Grilled chicken, parmesan, croutons", price: 240, cat: 'Salads', bg: '#2F4A1F', glow: '#546A47' },
+  { id: 'pbm', diet: 'veg', photo: true, img: 'img/pbm.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEA//EACkQAAIBAwMCBQUBAAAAAAAAAAECAwAEEQUSMRNhIUFRYoEUIiMyccH/xAAZAQACAwEAAAAAAAAAAAAAAAADBQABAgT/xAAaEQEAAwEBAQAAAAAAAAAAAAABAAIDESEx/9oADAMBAAIRAxEAPwCbb2odRI6CR2G5VY+AHGT88Ct8kcaFYgYpGAw6LErAt6AAeNLc7YhJFIqSbEKAjJbC4AHfOfmuYLQqJemh6+5Spb7gx5Pt5pZrpZsg/IwpUA6fZM1rTFgi+ohQxqpAlizkLnhl9p47GlUdQXZpl91z+QWoRv7vXb/CTk47Urqxs2p1gdALeTHaagkO2O4RumpyjKMlPjzHatJ1C0jZmXUokTJIRImLDPljb/tKVTlWz1kNLVOSLqepC7Vba2jaO1Vtx3/tI3ALegA4HlSlKIAeEx1fWf/Z', kind: 'plate', name: "Paneer Butter Masala", sub: "Tomato cream gravy with soft paneer cubes", price: 320, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'dal', diet: 'veg', photo: true, img: 'img/dal.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAArEAABAwMBBgUFAAAAAAAAAAABAgMRAAQxEgUhIkFRgRMjMlLwYXGRobH/xAAWAQEBAQAAAAAAAAAAAAAAAAACBAP/xAAbEQADAQADAQAAAAAAAAAAAAAAARECEhMhMf/aAAwDAQACEQMRAD8A5hu2UXg4tSnnFegHAHU96sqsnQNS1JxqUNIgDrNTt1xcLO6VoARqwJ+Ed603nGkWzTYYLV6FyFCCXJ/UVJrbsKEoRtdopSGzdLDenyiTiTiT9sHnH5VnuBgNXhdg2wKUb8HiJAH1gGlDrT9G9FIukcDgmMKHzfU0bRSygpDzgT7Q1J7TilKoeU/TPlCld3arvQgJ8NhBJCZklRypR5n+UpSlIH6f/9k=', kind: 'plate', name: "Dal Makhani", sub: "Black lentils simmered overnight with butter", price: 240, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'buc', diet: 'nonveg', photo: true, img: 'img/buc.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAQGAQIDBf/EACwQAAIBAwMBBAsAAAAAAAAAAAECAwAEEQUSITETQVGhFCIjQkNxgZHB0fD/xAAXAQADAQAAAAAAAAAAAAAAAAABAgQA/8QAGhEBAAMBAQEAAAAAAAAAAAAAAQADEQIhMv/aAAwDAQACEQMRAD8AuM92lqjS3BWMY3CMnoPFq8GS+incSx+kDb8RoiE/YFY1BSUhMxY7pN7t1OccDHn9KglJJJwx9VmXcSEOCQeGP5B+1S2WY5Ka69NnCUu9ysl4oaPdlG5IQHOOO8UrabUEM7WkRiKsOzLDqD3+XHzpRO/DYqY5JmozrHbPBMxLEkoGBGF25OT73P8AcVXFS8vIfYXE/ZkAshbGAe7dSlLz8kKoydp8NlDpIJijefeVk3E5XHhjoaUpQX2YJ//Z', kind: 'plate', name: "Butter Chicken", sub: "Tandoori chicken in a rich tomato butter gravy", price: 340, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'egc', diet: 'egg', photo: true, img: 'img/egc.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAQFBgP/xAApEAACAQMCBAUFAAAAAAAAAAABAgMABBESIQUTQVEUIjFhcUJygaHw/8QAFwEAAwEAAAAAAAAAAAAAAAAAAQMEAv/EABkRAAMBAQEAAAAAAAAAAAAAAAABAhExQf/aAAwDAQACEQMRAD8A017xyG1WUh1KJ5mP0rnt3Oazj8bdWWd7W5CyHImZBv3wM5qDdGCPwfMDSQrNmUn1bbqf7pUtXlN7EgTKsCUNwRp5Xx06VJVuShSmWb8WtpLVOdGHt2GQyHOR759KVmLeSWOXTE0CoZNYySNIzkH7dv3SmOq8QtpIipLmAxOdRUZHvXGW6nkUJhZVUaVLsSAPjNKUcDpZcItWbmbLcSSLksfMMnbGPxSlKVXTc8P/2Q==', kind: 'plate', name: "Egg Curry", sub: "Boiled eggs in an onion tomato masala", price: 180, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'kad', diet: 'veg', photo: true, img: 'img/kad.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAUGAQMEB//EACgQAAEEAQMDAgcAAAAAAAAAAAECAwQRAAUSIRMiQQYxMlFhcYGR8P/EABcBAQEBAQAAAAAAAAAAAAAAAAIEAQP/xAAZEQADAQEBAAAAAAAAAAAAAAAAAQIRAyH/2gAMAwEAAhEDEQA/AJWb6ndaddRI6UZoCgsK7v78ZBo1RCNz7MWYkK5LtJs/UD3rOTUmHESosiQxtCl/ErzQNA+RzWb3XApRCkqCydosA7vkBzz5yXpbTKOcGRJ3RFuxXHN7hHeh0gm/FfvgYyJQ2/Jluohp6lq3dqLCbHOMc5ga3S7avFbnae4ysJFkbTVdxPH3zz59UtLnRW4aSSk7jZTzjGDk9nWbXjxFz0qEmPDYajkKXfUUoL5JPsaHuMYxnGp1sZ//2Q==', kind: 'plate', name: "Kadai Paneer", sub: "Paneer tossed with peppers in a spiced masala", price: 290, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'rjs', diet: 'nonveg', photo: true, img: 'img/rjs.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAYFAwT/xAAnEAACAQQBAgUFAAAAAAAAAAABAgMABBEhMRJRBQYTYXEUMkGSwf/EABYBAQEBAAAAAAAAAAAAAAAAAAMCAf/EABoRAAIDAQEAAAAAAAAAAAAAAAABAhEhEjH/2gAMAwEAAhEDEQA/ANmOOK2t3lt550ki+4s+Qw/lZ9x5mtyjwteNJnTYz0/tjFSi3t7OpiurlmhKkBAAMtjWcc7r1xXEX0qRHpEaAnWAeNjfJ7Z43QXyOo2V9heN6QWD1hGxOCG0nB3j5+KVP+C3UdvYxQzEzKSZEgU4dcHTD8HtjmlHJzvDeV4TrzxSxMhZR78V08Mje8u2R5YCQM9TKOpvYHvSlMQnpRTXkMVmBIYFMeo1bBwaUpUouTrEf//Z', kind: 'plate', name: "Rogan Josh", sub: "Slow-cooked Kashmiri lamb curry", price: 420, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'chm', diet: 'veg', photo: true, img: 'img/chm.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQFBv/EACgQAAIBAwMDAgcAAAAAAAAAAAECAwAEEQUhMRJBYVFxEyIzQoGRsf/EABYBAQEBAAAAAAAAAAAAAAAAAAIDBP/EABoRAAMBAAMAAAAAAAAAAAAAAAABAjERIUH/2gAMAwEAAhEDEQA/AOlk1Uvb4tQIA334BP69ayoxHLdhYwJrhweq4kcuyjvxxt6VHqglMY+djC5HXgdOcDjbtxmoYykl1ElsAj7DsAPAx+az3bwtKRfrmnW0FgGVBOiLvnAIHilZmr31zc2UjGSP4TN0KV5O+38pRhPjsTa8NhXSWzaIRqhjYhmByC3rg++a5e6ub2yvWhSCGKQH6i5JZfGScA+KUq1JaSlvCSeQS3JnMKRqSQEThR296UpQ0eH/2Q==', kind: 'plate', name: "Chana Masala", sub: "", price: 190, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'plp', diet: 'veg', photo: true, img: 'img/plp.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAQFBgP/xAAqEAACAQMCBAQHAAAAAAAAAAABAgMABBESIQUxQWEGIoHRExQjUXGRsf/EABcBAQEBAQAAAAAAAAAAAAAAAAIEAAP/xAAcEQADAQACAwAAAAAAAAAAAAAAAQIREiExMkH/2gAMAwEAAhEDEQA/ALa4nWzhk+oQ7OG3PInoPao8PiCVpGeK0kdNROoED9AVRxw6BOJJJJJBEWyT3GojvjO9dviTa1WLDMRpXDYLjppUcgRjO29Q+qKKb3DV2HiFJoJHlAVA2PLuQO4+9Kx0twkAkuDIFDsFOryhjjzD+etKfK/hpUNayVxlLaO0t7nhcjR3ETjSCc6s7ddveqSTjEMOpJbCaKbkyQz6Uz+CCV9DSlKe3jBXgivf/MBmuIkVQmmFFJCxA9ccyT350pSuylB0/9k=', kind: 'plate', name: "Palak Paneer", sub: "Creamy spinach gravy with paneer cubes", price: 270, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'fcr', diet: 'nonveg', photo: true, img: 'img/fcr.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAQb/xAAmEAACAQQBAwMFAAAAAAAAAAABAgMABBESIQUxQQZRYRMiIzKB/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAZEQEAAwEBAAAAAAAAAAAAAAABAAIRITH/2gAMAwEAAhEDEQA/APUXPXYYGjEMLTb5C6kH2zWLf+tLNZWhWWabU4JgjGo/vmor6BPyJLfLLO6FIQE0EZIwcAfBPPzUK/QtImiijOBx9p11+Oe9c7dPZtWmy7pLQ9TvboxqTbycgqcNnJOGB88mlZ0E0UNw06IJchQVU6bnOcAjtgeaU6YkdxHk7bQXCJI6F5CwKqeyjPfv4xWTeTXlrIULpIg/XddiPbmlKAkmndkcd5OZxNIxcp4HAApSlVkJ/9k=', kind: 'plate', name: "Kerala Fish Curry", sub: "Coconut and raw mango gravy, curry leaves", price: 380, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'lng', diet: 'nonveg', photo: false, kind: 'plate', name: "Slow Cooked Hyderabadi Dum Style Tandoori Chicken Half Portion with Mint Chutney and Onion Rings Served Sizzling", sub: "Marinated overnight in hung curd and spices", price: 540, cat: 'Mains', bg: '#6B1F14', glow: '#9A3A22' },
+  { id: 'bn', diet: 'veg', photo: true, img: 'img/bn.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAMFAQIEBv/EACgQAAIBAwIFAwUAAAAAAAAAAAECAwAEERMhBRIxQVEUQnEiYZHR8f/EABgBAAIDAAAAAAAAAAAAAAAAAAECAAME/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECESEx/9oADAMBAAIRAxEAPwD0sXEzJbxxs6GSIBZMb/UBvVDd3STXsumuJY/bnGR52PT5qRZYUupZRCizbxyMowx/PXascQi54JWlIjXKBXEmHDHxjbp2FZpyouiitv5Taog03UM7M2n0AI7/AHpXHc3bcPgFq8AlZlzqt789Ce+aUVqI+kDcSMsI9aru0ZKrIDyujd61gnaA6sOncpnPMVyy7dx+qUpnvQLCSDU4jdNczs0ioQoJGOY/HgDf+0pSmSoVs//Z', kind: 'plate', name: "Butter Naan", sub: "", price: 50, cat: 'Breads', bg: '#4A3A1F', glow: '#6A5D47' },
+  { id: 'gn', diet: 'veg', photo: true, img: 'img/gn.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUBBP/EACQQAAIBAwQCAgMAAAAAAAAAAAECAwAREgQFITFRYRORQXHB/8QAGAEAAwEBAAAAAAAAAAAAAAAAAgMEAAH/xAAYEQEBAQEBAAAAAAAAAAAAAAABAgARIf/aAAwDAQACEQMRAD8AobXrYote8d5JGIOY5ORvxe/ZverMm7MpHMWWWOOVyD4/dQtakY1ksZwUMoAu+HPm/mhlQAAosjjuRuWU27Hn8d1HVsvDUcE66zqd1VogrSpCcsXWWwt90qQZBJuSxN8cigBGIHbWufqlOimjuXU8dm86NtSoliGTKLFeifY9io51WvaMxNPLccAGIBx7y/tKVqgXdmkN17dAuntqpW+NBwoUXLn0KUpRHmF93//Z', kind: 'plate', name: "Garlic Naan", sub: "Topped with garlic and coriander", price: 70, cat: 'Breads', bg: '#4A3A1F', glow: '#6A5D47' },
+  { id: 'trt', diet: 'veg', photo: false, kind: 'plate', name: "Tandoori Roti", sub: "", price: 25, cat: 'Breads', bg: '#4A3A1F', glow: '#6A5D47' },
+  { id: 'bir', diet: 'veg', photo: true, img: 'img/bir.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAAMAAAAAAAAAAAAAAAAAAAMEBf/EACgQAAEDAwMDAwUAAAAAAAAAAAECAxEABCEFEhMxQWEGFCIjJVFxcv/EABgBAAMBAQAAAAAAAAAAAAAAAAEDBAIF/8QAGxEAAwADAQEAAAAAAAAAAAAAAAECAxESMSH/2gAMAwEAAhEDEQA/AKWl6U06wbq7SpSThtuMKM4mtC4etmmAE2FupKo+nxghI8mJM1IeMWlrxgypobdvyOR18dIxWbdOq9uhIGUo3EJMbSe0nqPFc28lVb+lSlKSbVPT2njS3rxpC2Tw86XEqlr+M0qHYhLF2Hfmyhl1StqpQDtxjpIMZA60q3Hfa2JqeXor6brKLe3XaXRUGiCEOpEluexHcfqrBuNOTyfdLbiWiCMyT+YiaUoXhmnsKtpGLqmqtvMG0sklLKyC86RtLpGQAnsmc+aUpTEklpGffT//2Q==', kind: 'plate', name: "Veg Dum Biryani", sub: "Saffron basmati, mint, served with raita", price: 260, cat: 'Rice', bg: '#232A5C', glow: '#3D4A8F' },
+  { id: 'pul', diet: 'veg', photo: true, img: 'img/pul.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAAnEAACAQMEAQMFAQAAAAAAAAABAgQAAxEFEiExQRNhgRQlQlGRwf/EABkBAAIDAQAAAAAAAAAAAAAAAAAEAQIDBf/EABoRAQEBAAMBAAAAAAAAAAAAAAECAAMRITH/2gAMAwEAAhEDEQA/AKemaZau2DMm59H8F6De5rWuWItsekIcQr0Q1sDHH+1GOtt4EFxuKpbVgoHGeufnPVRuC8XXLgDbtCnjd5z7DNczl5aafc1MgfNz+taXHWMZsHCojbL9oNuFs9ZB/WeMeDStGYQIGqO2QtyOWYHonIVcfOKU5w01PbsrAdS0rWEi2vpZgcx925LictaPnjyD/avtO04Iv3GMUXI6ctjxxjOaUovimntwUmw9X1VZdsRYqusYMHd34a8w6JHgDwPmlKVcAOjR99d//9k=', kind: 'plate', name: "Veg Pulao", sub: "Fragrant rice with seasonal vegetables", price: 200, cat: 'Rice', bg: '#232A5C', glow: '#3D4A8F' },
+  { id: 'mtb', diet: 'nonveg', photo: true, img: 'img/mtb.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMEBQIG/8QAJhAAAgEDBAIABwAAAAAAAAAAAQIDAAQRBRIhQTFhBhMjQlGB8P/EABgBAAMBAQAAAAAAAAAAAAAAAAACBAED/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECESExA//aAAwDAQACEQMRAD8A9FNqCvJcRwTgRIN09yDgg9gE8CsGSOzljCxvKZPIV8/ohiBk11IoX4e09d5KkCR9p4LYJHryRmqEXzZpCA2ecAswG498H+4zUvpOnRRBYVZjHv5VBt7xxSp7XWLdWuUFvJNlnChFGyXP5PXildFgrplSDUHitkieNZUyWCliCp9EeKnkjnluAiSM0KqCxUKMqftzgHkUpR0HhhrdPHavbRJ9M5Xce1zkZ90pSt4Kf//Z', kind: 'plate', name: "Mutton Dum Biryani", sub: "Slow-cooked in a sealed handi with saffron", price: 380, cat: 'Rice', bg: '#232A5C', glow: '#3D4A8F' },
+  { id: 'jee', diet: 'veg', photo: false, kind: 'plate', name: "Jeera Rice", sub: "", price: 150, cat: 'Rice', bg: '#232A5C', glow: '#3D4A8F' },
+  { id: 'hnd', diet: 'veg', photo: true, img: 'img/hnd.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAQFBgP/xAAoEAACAQMDAwIHAAAAAAAAAAABAgMABBEFITESIlFBYRMkcYGhsfH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgME/8QAGxEAAgMAAwAAAAAAAAAAAAAAAAECAxIRIVH/2gAMAwEAAhEDEQA/ANTreorY2jlGDy8Mw9B4FY6z1OJLqSVLqVIZiXKfBLKp92xuKl6z8yLOORS0MtwQ6g84HaD9TvUW+vFSNVUIE2yMc+P5Way1qXCLRh0Wl3qEqwI9uAp3PUhHS4I9/XP6pWf06+Esb28jZ78qG9ec/mlV16JkkRatbX0clrMAOrbpJ5PkN5qpvA0cjCPEigdPcpyKUpWkxkzlYRyPeJIVKjO334pSlEB//9k=', kind: 'plate', name: "Hakka Noodles", sub: "Wok-tossed with vegetables", price: 180, cat: 'Noodles', bg: '#3F1F4A', glow: '#61476A' },
+  { id: 'csn', diet: 'nonveg', photo: true, img: 'img/csn.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAQFBgP/xAApEAACAQMDAgQHAAAAAAAAAAABAgMABBEFEiEiUQYTYfAUIzFBobHh/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAIDBP/EABsRAAMAAwEBAAAAAAAAAAAAAAABAgMRMRIh/9oADAMBAAIRAxEAPwCXO9vFENUmhEcjPlXZctk8BVH3OO9IPEN3tydNYRctl5+s/jFcdbmQ3VpEJNyReZv8xSevA7emaq55fmLGgZB9FbH7/tZMmRzWkaseNVO2atNRtL62jni6+SNrryrdiO9Ky1nK7Xxt4WGHIdwF46fYpVYptbJXKT0SzHJqGmv50nxJSTAk24z6++1U89reRkxbGYE89fDUpR5T6CtrhYeHbSWOWSedSjMcDIxgdqUpToSn9P/Z', kind: 'plate', name: "Chicken Schezwan Noodles", sub: "", price: 220, cat: 'Noodles', bg: '#3F1F4A', glow: '#61476A' },
+  { id: 'sng', diet: 'veg', photo: false, kind: 'plate', name: "Singapore Noodles", sub: "Thin vermicelli with curry powder", price: null, cat: 'Noodles', bg: '#3F1F4A', glow: '#61476A' },
+  { id: 'vbg', diet: 'veg', photo: true, img: 'img/vbg.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAApEAACAQMCBQIHAAAAAAAAAAABAgMABBESIQUTIjGhcdEGJEFhgZHw/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAIDAf/EABsRAAICAwEAAAAAAAAAAAAAAAABAhEDITEi/9oADAMBAAIRAxEAPwDsriRnTTKeRG3aNd5G9qwryQSX7zBNLaMDIDZHb0zVi9neyiklHV0El26iSTjOftXNWHF5muZo2JkLFXjAGARggjf8fqoTyV5RaGPVslxSSJ3ujzQgRAUVgOrYA7fQ0qhxGIzcuRHe2u1UgggHXg+Nj4pQoqWxJRVmlD8Qrd/Lu6pOBhVfdG9PY1DXrYqY7G3fG7OjAHzilK19odcszLsQ5lZbgySDpVgMBs7bY7Ddv40pShsEj//Z', kind: 'plate', name: "Veg Burger", sub: "Crisp patty, lettuce and cheese", price: 140, cat: 'Burgers', bg: '#5A2A12', glow: '#77503C' },
+  { id: 'cbg', diet: 'nonveg', photo: true, img: 'img/cbg.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAQFBgP/xAAmEAABBAEDAwQDAAAAAAAAAAABAAIDBBESIUEFFCITIzGRUVJx/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDAv/EABoRAQADAQEBAAAAAAAAAAAAAAEAAhEhA1H/2gAMAwEAAhEDEQA/ANfNcdLIGw6g39uXKjvWr+oxx16sjseJfK4Bozy1LlqWGv7WHueC3Trw4/z8rNCazF1MCGvN60nxHnJIULeiOEtWlc1ZdxSSVy+O7JXe17ceLSxgPIyN8oqqbqre9lqzxkHTpIfGPEnfYfXKIqqdiam8nCx1OO03t7JDHtORIwZH1woUL7tWy6zUDS8AtEoedxyN0RNgfJHMVh1ruLchfK92cnfJRES2aCf/2Q==', kind: 'plate', name: "Chicken Burger", sub: "", price: 170, cat: 'Burgers', bg: '#5A2A12', glow: '#77503C' },
+  { id: 'dpb', diet: 'nonveg', photo: true, img: 'img/dpb.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAQFBgID/8QAJxAAAgEDAwMDBQAAAAAAAAAAAQIDAAQRBRIhMVFhEyJBFCNxkdH/xAAWAQEBAQAAAAAAAAAAAAAAAAAEAAP/xAAaEQEAAgMBAAAAAAAAAAAAAAABAAIDETEh/9oADAMBAAIRAxEAPwCtk0mSC+9XUrl52jwV4JHPTHf+1bTrdRW25rR1B6B5FzjvjNd6k7ltJnmiBj9VwCGxuGPb06fNQL6Zmk+7BIjnHtUhh1OOc+KLkUfImgJJ9nc/VuHtkLTxkKEPAjHcA+euaVmNPvpYbxpY8RyKeMDjzkeaVqOpm13yay52rcC2IOyTGwrxtPwR5DZ/dZrXU1KzuljeRWBXKv6YDfjPcUpUg9kKcntoMKLbPNPgyzMVDMR7j8ilKULJZLMRUNE//9k=', kind: 'plate', name: "Double Patty Cheese Burger", sub: "Two patties, melted cheddar, pickles, house sauce", price: 260, cat: 'Burgers', bg: '#5A2A12', glow: '#77503C' },
+  { id: 'mar', diet: 'veg', photo: true, img: 'img/mar.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIDBAUG/8QAJhAAAgEDAwQBBQAAAAAAAAAAAQIDAAQREiExIkFRkWEFE3Ghwf/EABcBAQEBAQAAAAAAAAAAAAAAAAEEAgP/xAAZEQADAQEBAAAAAAAAAAAAAAAAAQIRITH/2gAMAwEAAhEDEQA/APXTXMaQmZpQy4zrPGPjwK5Ml6rKZhBKY1wQzR7H37rNO0Wq3RZ1jgjcMSw1ZH477kVKTJQEdCl8EyLjB05zkHbPj5qO6elUykiiK+ktEIW2MyP1DQwDejzSsd9MiXx+3gyFQSF2XcgKB+6UKrXguI3pfdmWSOd106oANWGCcDbGe/gdxiuLJ9XvFRoxNKraQoJg6sc45xSldKS0xDeELSITM5vVlUSbBickse7/AMFKUonvo0sZ/9k=', kind: 'plate', name: "Margherita Pizza", sub: "Tomato, mozzarella and basil", price: 260, cat: 'Pizza', bg: '#4A1F1F', glow: '#6A4747' },
+  { id: 'ctp', diet: 'nonveg', photo: true, img: 'img/ctp.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBQH/xAAmEAACAgIBAgYDAQAAAAAAAAABAgMRAAQSIUEFIjEyUcFhcZGh/8QAFwEAAwEAAAAAAAAAAAAAAAAAAgMEAP/EABkRAQEBAQEBAAAAAAAAAAAAAAECACEREv/aAAwDAQACEQMRAD8AtJNEYlDRFRGKcKLa7oAHIH2td1KS60bQsPMXYj+Gq75QSRZ+Mss3GQAhiOhI7t69qvJVRQKhkYzLZVCAASOg8vybyK7frVxJ893Jmbw6aObXjeXXLEFJGpgfhibNYyz4dtJBsqZnEij3D3HiAbJu/wBYw5Cj1yrnyubDjaKPkzzgSE2qutqR3+smg2W3JOMMHPY60oYgf71rp6YxjGCuuxbJ4bVbTfQ1Gn3EXnKKYIKCD4H5J+8YxhIHDCK9d//Z', kind: 'plate', name: "Chicken Tikka Pizza", sub: "", price: 320, cat: 'Pizza', bg: '#4A1F1F', glow: '#6A4747' },
+  { id: 'ppz', diet: 'veg', photo: false, kind: 'plate', name: "Paneer Makhani Pizza", sub: "Creamy makhani sauce with paneer and onion", price: 290, cat: 'Pizza', bg: '#4A1F1F', glow: '#6A4747' },
+  { id: 'vgs', diet: 'veg', photo: true, img: 'img/vgs.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAgP/xAApEAACAQMCBAUFAAAAAAAAAAABAgMABBEFIRIiMmETMUFRcRVCcpHh/8QAFwEAAwEAAAAAAAAAAAAAAAAAAQIDBP/EABgRAAMBAQAAAAAAAAAAAAAAAAABAhES/9oADAMBAAIRAxEAPwC8Xc1jARcSvPJIOFXB3Ug9Jzv612b26izcNPOqrynLbgnt51FqdzhYwZEZomLMzcuD6EjtUAmjmjAErmcnYMcEj4/Xes1Vy0XmdTw2bfW5BqtutxduYeshjsRvSsQyzzaYHuiom4ikZAxy4+PelVVYI50ouYoJrqeZLuDhdcoCfu7j2rC+oKJAVtREw6vCkAyfyO4FKUGFHvLqbXHC8joSo4Qi+Sj2/tKUpcG0/9k=', kind: 'plate', name: "Veg Grilled Sandwich", sub: "", price: 120, cat: 'Sandwiches', bg: '#3A4A1F', glow: '#5D6A47' },
+  { id: 'clb', diet: 'nonveg', photo: true, img: 'img/clb.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAwb/xAAnEAACAQMDAgYDAAAAAAAAAAABAgMABBESMUEFURMhIiMyYZGhwf/EABcBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAaEQADAQEBAQAAAAAAAAAAAAAAAQIRQSEx/9oADAMBAAIRAxEAPwD3ct2iLhfUR+KnzyvOwyNWeBsKydQljjtBO8qIvx3yrHepLX12dKxEcZDDjvkHzFc13W/DeYTKk0KOuXT+GlSbXquqS5N06rpKqmnJXbYUpT8Bo2u6SRiyt5BM5b3FdSFUY42/VcZvGs7ZFjtbdyzlAHYn7ztSlVzQ7hNeyluZDLcsgOchYxgA96UpUFn/2Q==', kind: 'plate', name: "Club Sandwich", sub: "Chicken, egg and lettuce, triple layer", price: 190, cat: 'Sandwiches', bg: '#3A4A1F', glow: '#5D6A47' },
+  { id: 'las', diet: 'veg', photo: true, img: 'img/las.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUGBP/EACYQAAEDAwMEAgMAAAAAAAAAAAEAAgMEBRESIUETMWFxM1EGMpH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBAX/xAAeEQABBAIDAQAAAAAAAAAAAAABAAIDESExBBMyYf/aAAwDAQACEQMRAD8AzlBSVt4usTJZSHbk5GzRyVqD+O2xzRF1J+qdtWrn12XPS077TdoJ3EyU82Y9WMEZ4PlV3MiMxlM7A3B3DsY+xhY005NdZx8VrWV62sZeIG0czKNrQRC3eTTgyE9z64HpEv8AWsr7pLLF8bAGA/YHP9RaEdloLtojV4V24XOjqrbKwVIje5o+Ru4I8Dn0oFXeppIcGIayP3z384RFNDx2MsbylfITlTIyBEc51HwiIq0IX//Z', kind: 'plate', name: "Mango Lassi", sub: "Thick and chilled, topped with pistachio", price: 110, cat: 'Drinks', bg: '#6A2A4D', glow: '#92456F' },
+  { id: 'lim', diet: 'veg', photo: true, img: 'img/lim.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMEBQEG/8QAJhAAAgEDAwMEAwAAAAAAAAAAAQIDAAQREhMiBSExQVFhcUKhwf/EABcBAQEBAQAAAAAAAAAAAAAAAAECAAP/xAAZEQEBAAMBAAAAAAAAAAAAAAAAAQIRMWH/2gAMAwEAAhEDEQA/APbvepg6OZ9/ArLueoR7h3zK2PKxplR7Zrm5t5RlBOcAgeRVaWZFgaJBoUHSRp8n+1yzy0riG4vYn5w2yPEpwWwe7ZwBSs+4WQKmp5sIcq6NyX69KUT1WqvxSyJCqXGQxXjIPy+/kfusi86tPbxPbi1iEhGkT57gfFKUWFIl20kSqeR0gNSlKWf/2Q==', kind: 'plate', name: "Fresh Lime Soda", sub: "Sweet or salted, with mint", price: 80, cat: 'Drinks', bg: '#6A2A4D', glow: '#92456F' },
+  { id: 'chi', diet: 'veg', photo: false, kind: 'plate', name: "Chai", sub: "", price: null, cat: 'Drinks', bg: '#6A2A4D', glow: '#92456F' },
+  { id: 'fcf', diet: 'veg', photo: true, img: 'img/fcf.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBgX/xAAqEAACAQMDAgMJAAAAAAAAAAABAgMABBEFEiExYVFSgQYTIjJBQsHw8f/EABcBAQADAAAAAAAAAAAAAAAAAAEAAgP/xAAZEQEBAAMBAAAAAAAAAAAAAAAAAQIRMSH/2gAMAwEAAhEDEQA/ANZq17HaQjjMuMovlHmNYmcImTGd/JZu+fGrxuZbmZ5CDIPmLkjDN9oPrU1nqFrZLHZ3PuIZQ4JBGWkJ5z0rK1eM7cbFQNt2ueCoHQ0q6tuup6pNHFIi2wfG8HtyB6/WlKInkCErkjA+Lw5/etcm7tJ57lmErOgOA/4GeaUot16ZN11/ZyOWyWRkj3nOAvf+UpSnHgy6/9k=', kind: 'plate', name: "Filter Coffee", sub: "", price: 60, cat: 'Drinks', bg: '#6A2A4D', glow: '#92456F' },
+  { id: 'chs', diet: 'veg', photo: true, img: 'img/chs.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMFBgEE/8QAJxAAAgEDAgUEAwAAAAAAAAAAAQIDAAQRITEFEhNBUSIjYXFSwfH/xAAYAQACAwAAAAAAAAAAAAAAAAACAwABBP/EABgRAQEBAQEAAAAAAAAAAAAAAAABERIx/9oADAMBAAIRAxEAPwDXG5QsOn7j/lJ+hUMzmYsJHDkDUZ281luGXF/JxbNy4ygZMBshRuNu9Wkl3bLO5IfqMOn0QNPnXwe9Z+rfTMsR3bqwDxIcdnI3+hSuTk8pG3bTWlAar7aS7NzKI4ljizzs66kn400Hf+14uLw35vfSFAbchtPO2M0pR4BZ8OjMsHK8jFuUlnJwFHn7pSlXkTa//9k=', kind: 'plate', name: "मसाला छाछ", sub: "जीरा और पुदीने के साथ ठंडी मसालेदार छाछ", price: 50, cat: 'Drinks', bg: '#6A2A4D', glow: '#92456F', lang: 'hi' },
+  { id: 'csh', diet: 'veg', photo: true, img: 'img/csh.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAYFAgP/xAApEAACAQMCBAUFAAAAAAAAAAABAgMABBESIQUTIkEGMVFxgRRSYZGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQID/8QAGBEBAQEBAQAAAAAAAAAAAAAAAAESAjH/2gAMAwEAAhEDEQA/ANK18WrKwT6GRcsN9ee/tW1NxVNB0IWkxsgffPYY96gbK4McnQp07HKnBHtXq3EEkvOarDWdZPTkK2ekae+B55rPVaZipl4yLaBQ8Ersowx5mMnv2pWVcxZEMPMRLuRNWh84H4B7fNKdUZ5T9nxB7IxzmNZFjYHH3eo/VcRSQXPEjdWzjSHDsjIQRv5en9pSphvqoW9We3a4ki162wChwW3wPjelKVSX/9k=', kind: 'plate', name: "Chocolate Shake", sub: "", price: 150, cat: 'Shakes', bg: '#5A1F4A', glow: '#77476A' },
+  { id: 'ccf', diet: 'veg', photo: true, img: 'img/ccf.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUGAQT/xAAqEAABAwIEBQMFAAAAAAAAAAABAgMEABEFEiFBBhMUImEjcYExMlGRof/EABcBAAMBAAAAAAAAAAAAAAAAAAECAwD/xAAZEQACAwEAAAAAAAAAAAAAAAAAAgERMSH/2gAMAwEAAhEDEQA/ANNiceLizciA68o8opW4UEXQdbC/xUGRBwvnNw3H38zaFJAOXUHf+13hFhx/BpzjubNKcIBJ1Pb9b+5qJMlK6oNLX610t5Q33Eg/n3qDF1K7vDkDQqMh5Qs2AggXvtelVHmgmKmPZKkpsFeFDf8AdKF1gN09MBKY2HtoaAIFyB81n8bgpTiPVpsCO4JtrfwaUrNNBWBCWua60XVlSkC/KJ+87nzSlKZOwI/JP//Z', kind: 'plate', name: "Cold Coffee", sub: "Blended with ice cream", price: 140, cat: 'Shakes', bg: '#5A1F4A', glow: '#77476A' },
+  { id: 'mtl', diet: 'veg', photo: false, kind: 'plate', name: "抹茶ラテ", sub: "濃厚な抹茶とミルクのアイスラテ", price: 190, cat: 'Shakes', bg: '#5A1F4A', glow: '#77476A', lang: 'ja' },
+  { id: 'gul', diet: 'veg', photo: true, img: 'img/gul.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAQP/xAAoEAACAgECAwgDAAAAAAAAAAABAgMEAAUREzFhBhIUIUFRcZEyQkP/xAAYAQADAQEAAAAAAAAAAAAAAAACAwQAAf/EABsRAQADAQEBAQAAAAAAAAAAAAEAAhEDMRIh/9oADAMBAAIRAxEAPwDKq1kSOOWWLjyzE8GEnYEDmzdOmVRXDHZNaxVqsNyCnDG3x0OcsRO/g5IGC71kCfI3BH3kUdJ3d557IDLyAPTf1+sj6dFsg5krpQa7PbtFo8MFOPUqKsldmCSxE78Jjy26HGWm1xOxuscYj+aKfdyw2xj+atRt7EXMcJnabq0dePw9xHev3u8jJ+cZ9dvcdMqsS6E+8janLseaJXYsfvyxjNbnWz9J+zpex4zF1bVFuRR06cTV6ELFlRju8jH93Pv09MYxhwJ//9k=', kind: 'plate', name: "Gulab Jamun", sub: "Two warm pieces in cardamom syrup", price: 90, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361' },
+  { id: 'ras', diet: 'veg', photo: true, img: 'img/ras.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAYEA//EACYQAAIBAwQBAwUAAAAAAAAAAAECAwAEEQUGEiFRMUFhExQicZH/xAAZAQACAwEAAAAAAAAAAAAAAAABAwACBAX/xAAaEQADAQEBAQAAAAAAAAAAAAAAAQIDESEx/9oADAMBAAIRAxEAPwDHoGhrcxLdXMX1AfyVCOgvk/J+eqqZbeBCtuIEKEAegIY9dY9BXKwUSaPFxZY4QqsHJwDlQMVqBdZI0t1QhTgNx75e+TXN10p0/R6S4R27duw2sDX1igREOJolOVAJxyXx30RSqHWRCmh6o/JTE1u/QHucAf04pWvGnU9YuvGTe3txRWlv9jqHIW4OY5AM8PgjxVLJrOlrDGy6vbBFXiQHyf2BjOaUo1jNPrIqaJLc+411NRZ2QcWoYM8jjDSsPTr2A8UpSrpKVxA+n//Z', kind: 'plate', name: "Rasmalai", sub: "Soft paneer discs in saffron milk", price: 120, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361' },
+  { id: 'khe', diet: 'veg', photo: false, kind: 'plate', name: "Kheer", sub: "Slow-cooked rice pudding with cardamom", price: 100, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361' },
+  { id: 'kun', diet: 'veg', photo: true, img: 'img/kun.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUCAwQG/8QAJxAAAgECBQMEAwAAAAAAAAAAAQIDAAQFERITISIxQVFhgdEkcaH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgQA/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECESEDMf/aAAwDAQACEQMRAD8A9bNiIkdyp/HXpGQzLt7VExGGO/uELXGwyHpBIH9rpukEVkyx8LFHkPXk8/NQhuTSFYj0HwR3yPYfFR9OrTKoQVHRiuHTXUG0NcUw4YBhkw8c/dKwv7y4TD7EImq4IfMPydAYZE+vmlM5AUL8KjTyqurIBgO4Gan2I71LaQxTiaDDI9zwwuG2/wB6R90pQlhlprlafde7u5N2VyAWC5BQOwA8D2pSlKt1hqvD/9k=', kind: 'plate', name: "كنافة", sub: "حلوى مقرمشة بالجبن والفستق مع القطر", price: 220, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361', lang: 'ar' },
+  { id: 'brw', diet: 'egg', photo: true, img: 'img/brw.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQFA//EACoQAAIBAwIFAQkAAAAAAAAAAAECAwAEEQVREhMUIUExBhUiI2FxcoHB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIREiH/2gAMAwEAAhEDEQA/AN/U7yHTrY3N7MDNIeEBe5/FRvuayffIlAHQSRo3ozygN6bYxWdqgkGoQ8Cqxjg+SrnChs9yc+a4XvtMh0dLMwgtjDI2CGfOSTv96m+lIqi7ULyXpo4jDymLlmbv8W1KitXeXQIYZFfqWcyIpOcr3zjYY8Uqcl0pFqiM6m16kb3kfK4SBzE7qB9R6iqbjSjbEPJb2hHhzJgH9eaUpoDOcmoXMMglhPFOAVD4wqDZV/ppSlHTFhH/2Q==', kind: 'plate', name: "Brownie with Hot Fudge and Vanilla Ice Cream", sub: "Warm brownie, hot fudge, vanilla scoop", price: 180, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361' },
+  { id: 'jal', diet: 'veg', photo: true, img: 'img/jal.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAIDAAAAAAAAAAAAAAAAAAMEAQUG/8QAKRAAAQMDAgUDBQAAAAAAAAAAAQIDEQAEBRIhEyIxQVEGQpFxgpKx8P/EABcBAQEBAQAAAAAAAAAAAAAAAAQDAAH/xAAZEQEBAQEBAQAAAAAAAAAAAAABAgADETH/2gAMAwEAAhEDEQA/AOgRlrt10hsMbD2QpP5VlORuUpCOOyIHThyPmtDgVKb9JIWg8yVkOGYMSY3qFzLICROyzEAJkA+Qe9B7dbmvJzePGan11rJt3F1fFD2kuLAKY9wHjzFKo5hKLnAWZcXDhcWW5J1QB+5j5pV5VBx6PFNVx+QcsWCEtpft1oh1lRjUJ237EVK0rF3r4LNpkHFp5i0rSAPunp9BSlYB+m60z8dM/pcuQ5epQXUJ0MWrB2aH91JpSlIDQXf/2Q==', kind: 'plate', name: "Jalebi", sub: "", price: null, cat: 'Sweets', bg: '#0F3B3A', glow: '#1D6361' },
+  { id: 'vth', diet: 'veg', photo: true, img: 'img/vth.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAAmEAACAQQABgEFAAAAAAAAAAABAgMABBESBRMhMUFRYRQiI3Gh/8QAGAEAAgMAAAAAAAAAAAAAAAAAAAECAwT/xAAbEQACAgMBAAAAAAAAAAAAAAAAAQIREiFBMf/aAAwDAQACEQMRAD8A6O8u40w0v41AGkPkeiw8n0K5ji91Iyq0O0UocSAuQWPXxWtA0c8cWSskkm2rk9BkdW/eM1C4t7SKJU5azvgiSRstIG7dD4rPKTb0W1ijE4LdtbX9ws8ir9Q2xYjGT8nxSqV9GY5NNQVLYDE5yQD7pUlPQYlPh90YIjE3N2JDKG6AeyK21mF7ZtAseuCpXUgKTntjuaUo7Q+WQvIksbZxeyb3DL9kKHLfGSewHf8AlKUol6KJ/9k=', kind: 'plate', name: "Veg Thali", sub: "Dal, two vegetables, rice, roti and sweet", price: 320, cat: 'Combos', bg: '#1F4A3A', glow: '#476A5D' },
+  { id: 'fcb', diet: 'nonveg', photo: false, kind: 'plate', name: "Mega Party Platter (Serves 10)", sub: "Starters, three mains, biryani, breads and desserts", price: 12499, cat: 'Combos', bg: '#1F4A3A', glow: '#476A5D' }
+];
+const CATS = ['Starters', 'Soups', 'Snacks', 'Salads', 'Mains', 'Breads', 'Rice', 'Noodles', 'Burgers', 'Pizza', 'Sandwiches', 'Drinks', 'Shakes', 'Sweets', 'Combos'];
+const MENU = { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Your Restaurant' };
+const MONEY = new Intl.NumberFormat(MENU.locale, { style: 'currency', currency: MENU.currency, maximumFractionDigits: 0 });
+const nameSizeC = (s) => { const n = Array.from(s).length; return n <= 22 ? 'clamp(22px, 7.4cqw, 28px)' : (n <= 40 ? 'clamp(19px, 6.2cqw, 24px)' : (n <= 60 ? 'clamp(16px, 5.2cqw, 20px)' : 'clamp(14px, 4.4cqw, 16px)')); };
+const nameSize = (s) => { const n = Array.from(s).length; return n <= 22 ? 'clamp(26px, 8.6cqw, 36px)' : (n <= 40 ? 'clamp(22px, 7cqw, 28px)' : (n <= 60 ? 'clamp(18px, 5.8cqw, 22px)' : 'clamp(15px, 4.6cqw, 18px)')); };
+const DIET = { veg: ['#5FD068', 'Vegetarian', 'Veg'], nonveg: ['#FF6B5E', 'Non-vegetarian', 'Non-veg'], egg: ['#FFC83D', 'Contains egg', 'Egg'] };
+class Component extends DCLogic {
+  state = { view: 'reel', cat: 'Starters', liked: {}, wish: {}, sheet: false, pop: '', undo: null, pos: 1, burst: '', bx: 0, by: 0, br: 0, bump: false };
+  componentWillUnmount() { clearTimeout(this._ut); if (this._animStop) this._animStop(); }
+  renderVals() {
+    const s = this.state;
+    // Keep the highlighted tab centred in the tab bar whenever the category changes, however it changed
+    // (sideways swipe, tab tap, running off the end of a category, jumping from My list).
+    const reveal = (idx) => {
+      const run = () => {
+        const doc = (this.pager && this.pager.ownerDocument) || document;
+        const tabs = doc.getElementById('tabs');
+        const el = tabs && tabs.children[idx];
+        if (!el) return;
+        const left = el.getBoundingClientRect().left - tabs.getBoundingClientRect().left + tabs.scrollLeft - (tabs.clientWidth - el.offsetWidth) / 2;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        tabs.scrollTo({ left: Math.max(0, left), behavior: calm ? 'auto' : 'smooth' });
+      };
+      setTimeout(run, 0);
+    };
+    this._reveal = reveal;
+    const set = (o) => { if (o && o.cat && o.cat !== this.state.cat) reveal(CATS.indexOf(o.cat)); this.setState(o); };
+    const money = (n) => MONEY.format(n);
+    const reel = s.view === 'reel';
+    const flipLike = (id) => set({ liked: { ...this.state.liked, [id]: !this.state.liked[id] } });
+    const flipWish = (id) => {
+      const on = !this.state.wish[id];
+      set({ wish: { ...this.state.wish, [id]: on }, pop: on ? id : '', bump: on });
+      if (on) {
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* ignore */ }
+        clearTimeout(this._bt);
+        this._bt = setTimeout(() => this.setState({ bump: false }), 340);
+      }
+    };
+    // Instagram-style: a quick second tap on the picture saves the dish with a burst.
+    const tapPicture = (id, ev) => {
+      // a tap on any button (Save, My list) is just that button's own job, not part of a double-tap
+      if (ev && ev.target && ev.target.closest && ev.target.closest('button')) { this._tapAt = 0; return; }
+      const now = Date.now();
+      if (this._tapId === id && now - this._tapAt < 320) {
+        this._tapAt = 0;
+        if (!this.state.wish[id]) flipWish(id);
+        // burst appears where the finger landed, with a random tilt like Instagram's heart
+        let bx = 0, by = 0;
+        try {
+          const rc = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect();
+          if (rc) { bx = Math.round(ev.clientX - rc.left); by = Math.round(ev.clientY - rc.top); }
+        } catch (e) { /* ignore */ }
+        const br = Math.round((Math.random() * 24) - 12);
+        const show = () => {
+          this.setState({ burst: id, bx, by, br });
+          clearTimeout(this._bst);
+          this._bst = setTimeout(() => this.setState({ burst: '' }), 950);
+        };
+        if (this.state.burst) { this.setState({ burst: '' }); setTimeout(show, 40); } else { show(); }
+      } else {
+        this._tapId = id;
+        this._tapAt = now;
+      }
+    };
+    const mk = (d) => {
+      const lk = !!s.liked[d.id];
+      const ws = !!s.wish[d.id];
+      const dt = DIET[d.diet] || DIET.veg;
+      return {
+        ...d, tap: (ev) => tapPicture(d.id, ev), bursting: s.burst === d.id, bx: s.bx, by: s.by, br: s.br, pop: s.pop === d.id ? 'pop' : '', nm: nameSize(d.name), nmc: nameSizeC(d.name), isLong: Array.from(d.name).length > 60, notLong: Array.from(d.name).length <= 60, ncl: Array.from(d.name).length > 40 ? 3 : 2, lang: d.lang || MENU.lang, dir: /[֐-ࣿיִ-﷿ﹰ-﻿]/.test(d.name) ? 'rtl' : 'ltr', hasSub: !!d.sub, hasPhoto: d.photo, noPhoto: !d.photo, priceText: d.price == null ? '' : money(d.price), hasPrice: d.price != null, liked: lk, wished: ws,
+        dietColor: dt[0], dietLabel: dt[1], dietShort: dt[2],
+        wishText: ws ? 'Saved' : 'Save',
+        heartFill: lk ? '#FF3B5C' : 'none', heartStroke: lk ? '#FF3B5C' : '#FFFFFF', listStroke: lk ? '#FF3B5C' : '#231A12',
+        wishFill: ws ? '#FFFFFF' : 'none', wishFillList: ws ? '#231A12' : 'none',
+        isCurry: d.kind === 'curry', isDosa: d.kind === 'dosa', isBiryani: d.kind === 'biryani', isLassi: d.kind === 'lassi', isJamun: d.kind === 'jamun', isCup: d.kind === 'cup', isBread: d.kind === 'bread', isBurger: d.kind === 'burger', isPizza: d.kind === 'pizza', isNoodles: d.kind === 'noodles', isSandwich: d.kind === 'sandwich', isPlate: d.kind === 'plate',
+        likeLabel: (lk ? 'Unlike ' : 'Like ') + d.name,
+        wishLabel: (ws ? 'Remove from my list: ' : 'Save to my list: ') + d.name,
+        like: () => flipLike(d.id), wish: () => flipWish(d.id)
+      };
+    };
+    const panels = CATS.map((c) => ({ cat: c, dishes: D.filter((d) => d.cat === c).map(mk) }));
+    const showUndo = (ids, text) => {
+      clearTimeout(this._ut);
+      set({ undo: { ids, text } });
+      this._ut = setTimeout(() => this.setState({ undo: null }), 4500);
+    };
+    const jumpTo = (d) => {
+      const ci = CATS.indexOf(d.cat);
+      const di = D.filter((x) => x.cat === d.cat).findIndex((x) => x.id === d.id);
+      set({ sheet: false, cat: d.cat });
+      setTimeout(() => {
+        const pg = this.pager || document.getElementById('reel-pager');
+        if (!pg) return;
+        pg.scrollTo({ left: ci * pg.clientWidth, behavior: 'auto' });
+        const panel = pg.children[ci];
+        if (panel) panel.scrollTo({ top: di * panel.clientHeight, behavior: 'auto' });
+      }, 0);
+    };
+    const lines = D.filter((d) => s.wish[d.id]).map((d) => {
+      const dt = DIET[d.diet] || DIET.veg;
+      return {
+        name: d.name, dir: /[֐-ࣿיִ-﷿ﹰ-﻿]/.test(d.name) ? 'rtl' : 'ltr', priceText: d.price == null ? 'Ask staff' : money(d.price), dietColor: dt[0], dietLabel: dt[1], dietShort: dt[2],
+        goLabel: 'Go to ' + d.name, removeLabel: 'Remove ' + d.name + ' from my list',
+        go: () => jumpTo(d),
+        remove: () => { set({ wish: { ...this.state.wish, [d.id]: false } }); showUndo([d.id], d.name + ' removed'); }
+      };
+    });
+    const count = lines.length;
+    const total = D.reduce((a, d) => a + (s.wish[d.id] && d.price != null ? d.price : 0), 0);
+    const unpriced = D.filter((d) => s.wish[d.id] && d.price == null).length;
+    const goTo = (c, ev) => {
+      set({ cat: c });
+      const pg = this.pager || (ev && ev.currentTarget && ev.currentTarget.ownerDocument.getElementById('reel-pager'));
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pg) pg.scrollTo({ left: CATS.indexOf(c) * pg.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    };
+    const chips = CATS.map((c) => ({
+      label: c, active: s.cat === c, pick: (ev) => goTo(c, ev),
+      style: s.cat === c ? 'background:#FFD24A;color:#231A12;' : (reel ? 'background:rgba(255,255,255,.18);color:#fff;' : 'background:#fff;color:#231A12;box-shadow:inset 0 0 0 1px #E6DAC6;')
+    }));
+    return {
+      isReel: true, panels, chips, lines, count, hasCount: count > 0,
+      countText: count + (count === 1 ? ' dish' : ' dishes'), totalText: money(total), totalLabel: unpriced > 0 ? 'Estimated total (' + unpriced + ' unpriced)' : 'Estimated total',
+      restName: MENU.name, posNum: Math.min(s.pos, D.length), posTotal: D.length, posPct: Math.round(Math.min(s.pos, D.length) / D.length * 1000) / 10, posAria: 'Dish ' + Math.min(s.pos, D.length) + ' of ' + D.length,
+      listCountLabel: 'My list', listAria: count > 0 ? 'Open my list, ' + count + (count === 1 ? ' dish saved' : ' dishes saved') : 'Open my list', countBadge: count > 99 ? '99+' : String(count),
+      bumpClass: s.bump ? 'bump' : '',
+      hasLines: count > 0, noLines: count === 0, sheet: s.sheet,
+      hasUndo: !!s.undo, undoText: s.undo ? s.undo.text : '',
+      undoRemove: () => { const u = this.state.undo; if (!u) return; clearTimeout(this._ut); const w = { ...this.state.wish }; u.ids.forEach((id) => { w[id] = true; }); set({ wish: w, undo: null }); },
+      clearAll: () => { const ids = D.filter((x) => this.state.wish[x.id]).map((x) => x.id); set({ wish: {} }); showUndo(ids, 'List cleared'); },
+      ink: reel ? '#FFFFFF' : '#231A12',
+      headerBg: reel ? 'linear-gradient(rgba(10,6,4,.7),rgba(10,6,4,0))' : '#FBF6EE',
+      setPager: (el) => {
+        this.pager = el;
+        if (el && !this._track) {
+          this._track = true;
+          // Where am I in the whole menu: dish number across every category, kept up to date while scrolling.
+          const starts = [];
+          let acc = 0;
+          CATS.forEach((c) => { starts.push(acc); acc += D.filter((d) => d.cat === c).length; });
+          let tt = 0;
+          const trackNow = () => {
+            const w = el.clientWidth || 1;
+            const ci = Math.max(0, Math.min(CATS.length - 1, Math.round(el.scrollLeft / w)));
+            const p = el.children[ci];
+            if (!p) return;
+            const n = p.querySelectorAll('section').length || 1;
+            const di = Math.max(0, Math.min(n - 1, Math.round(p.scrollTop / (p.clientHeight || 1))));
+            const pos = starts[ci] + di + 1;
+            if (pos !== this.state.pos) this.setState({ pos });
+          };
+          const trackSoon = () => { if (!tt) tt = setTimeout(() => { tt = 0; trackNow(); }, 30); };
+          el.addEventListener('scroll', trackSoon, true);
+          setTimeout(trackNow, 0); setTimeout(trackNow, 500);
+        }
+        if (el && !this._nav) {
+          // Endless menu: pushing past the last dish of a category glides on to the next category
+          // (and past the very last one, back to the first); pushing up from the top goes back.
+          this._nav = true;
+          const calmNav = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const panelOf = (t) => (t && t.closest ? t.closest('.fxc') : null);
+          const atEnd = (p) => p.scrollTop + p.clientHeight >= p.scrollHeight - 3;
+          const atStart = (p) => p.scrollTop <= 2;
+          const go = (dir) => {
+            const now = Date.now();
+            if (this._navLock && now < this._navLock) return;
+            this._navLock = now + 750;
+            const w = el.clientWidth || 1;
+            const n = CATS.length;
+            const ci = Math.round(el.scrollLeft / w);
+            const ni = (ci + dir + n) % n;
+            const cur = el.children[ci];
+            const next = el.children[ni];
+            const finish = () => {
+              if (next) next.scrollTop = dir > 0 ? 0 : next.scrollHeight;
+              if (this._reveal) this._reveal(ni);
+              this.setState({ cat: CATS[ni] });
+              el.style.scrollSnapType = 'none';
+              el.scrollLeft = ni * w;
+              el.style.scrollSnapType = '';
+            };
+            if (!cur || !next || calmNav || !el.animate) { finish(); return; }
+            // One continuous vertical motion: the old category's last dish slides out while the
+            // next category's first dish slides in right behind it (and the reverse going back).
+            const host = el.parentElement;
+            if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+            const ov = document.createElement('div');
+            ov.setAttribute('aria-hidden', 'true');
+            ov.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;z-index:5;left:' + el.offsetLeft + 'px;top:' + el.offsetTop + 'px;width:' + el.clientWidth + 'px;height:' + el.clientHeight + 'px';
+            const ghost = cur.cloneNode(true);
+            ghost.style.cssText = cur.style.cssText + ';position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;scroll-snap-type:none;will-change:transform';
+            ov.appendChild(ghost);
+            host.appendChild(ov);
+            ghost.scrollTop = cur.scrollTop;
+            finish();
+            const ease = 'cubic-bezier(.32,.72,.2,1)', ms = 520;
+            const from = dir > 0 ? '100%' : '-100%', out = dir > 0 ? '-100%' : '100%';
+            next.style.willChange = 'transform';
+            ghost.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + out + ')' }], { duration: ms, easing: ease, fill: 'forwards' });
+            const inc = next.animate([{ transform: 'translateY(' + from + ')' }, { transform: 'translateY(0)' }], { duration: ms, easing: ease });
+            const done = () => { ov.remove(); next.style.willChange = ''; };
+            inc.onfinish = done; inc.oncancel = done;
+            setTimeout(done, ms + 150);
+          };
+          el.addEventListener('wheel', (ev) => {
+            if (Math.abs(ev.deltaY) < Math.abs(ev.deltaX) || Math.abs(ev.deltaY) < 12) return;
+            const p = panelOf(ev.target);
+            if (!p) return;
+            if (ev.deltaY > 0 && atEnd(p)) go(1);
+            else if (ev.deltaY < 0 && atStart(p)) go(-1);
+          }, { passive: true });
+          let t0 = null;
+          el.addEventListener('touchstart', (ev) => {
+            const p = panelOf(ev.target);
+            const t = ev.touches[0];
+            t0 = p && t ? { y: t.clientY, x: t.clientX, end: atEnd(p), start: atStart(p) } : null;
+          }, { passive: true });
+          el.addEventListener('touchend', (ev) => {
+            if (!t0) return;
+            const t = ev.changedTouches[0];
+            const dy = t.clientY - t0.y, dx = t.clientX - t0.x;
+            if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) * 1.3) {
+              if (dy < 0 && t0.end) go(1);
+              else if (dy > 0 && t0.start) go(-1);
+            }
+            t0 = null;
+          }, { passive: true });
+          el.addEventListener('keydown', (ev) => {
+            const p = panelOf(ev.target) || el.children[Math.round(el.scrollLeft / (el.clientWidth || 1))];
+            if (!p) return;
+            if ((ev.key === 'ArrowDown' || ev.key === 'PageDown') && atEnd(p)) go(1);
+            else if ((ev.key === 'ArrowUp' || ev.key === 'PageUp') && atStart(p)) go(-1);
+          });
+        }
+        if (!el || this._anim) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // Replay a short entrance each time a dish comes into view. Driven by scrolling (not a one-time
+        // observer) and gated on <html>, so it keeps working however often the page re-renders.
+        this._anim = true;
+        const mark = () => {
+          const w = el.clientWidth || 1;
+          const pr = el.getBoundingClientRect();
+          const panels = [Math.floor(el.scrollLeft / w), Math.ceil(el.scrollLeft / w)];
+          new Set(panels).forEach((ci) => {
+            const p = el.children[ci];
+            if (!p) return;
+            p.querySelectorAll('section.fxd').forEach((s) => {
+              const r = s.getBoundingClientRect();
+              const vis = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top);
+              const hz = Math.min(r.right, pr.right) - Math.max(r.left, pr.left);
+              const ratio = (Math.max(0, vis) / (r.height || 1)) * (Math.max(0, hz) / (r.width || 1));
+              if (ratio >= 0.55) { if (!s.classList.contains('live')) s.classList.add('live'); }
+              else if (ratio < 0.15) { if (s.classList.contains('live')) s.classList.remove('live'); }
+            });
+          });
+        };
+        let tm = 0;
+        const soon = () => { if (!tm) tm = setTimeout(() => { tm = 0; mark(); }, 40); };
+        el.addEventListener('scroll', soon, true);
+        window.addEventListener('resize', soon);
+        el.ownerDocument.documentElement.classList.add('cv-anim');
+        mark(); setTimeout(mark, 120); setTimeout(mark, 600); setTimeout(mark, 1500);
+        this._animStop = () => { el.removeEventListener('scroll', soon, true); window.removeEventListener('resize', soon); };
+      },
+      onPager: (ev) => {
+        const w = ev.target.clientWidth || 1;
+        const idx = Math.round(ev.target.scrollLeft / w);
+        const c = CATS[idx];
+        if (c && c !== this.state.cat) {
+          set({ cat: c });
+        }
+      },
+      pDown: (ev) => {
+        if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+        const el = ev.currentTarget;
+        this.drag = { x: ev.clientX, sl: el.scrollLeft, id: ev.pointerId, moved: false, el };
+      },
+      pMove: (ev) => {
+        const d = this.drag;
+        if (!d) return;
+        const dx = ev.clientX - d.x;
+        if (!d.moved && Math.abs(dx) > 6) {
+          d.moved = true;
+          d.el.style.scrollSnapType = 'none';
+          try { d.el.setPointerCapture(d.id); } catch (e) { /* ignore */ }
+        }
+        if (d.moved) d.el.scrollLeft = d.sl - dx;
+      },
+      pUp: (ev) => {
+        const d = this.drag;
+        this.drag = null;
+        if (!d || !d.moved) return;
+        const dx = ev.clientX - d.x;
+        const w = d.el.clientWidth || 1;
+        const base = Math.round(d.sl / w);
+        const target = Math.max(0, Math.min(CATS.length - 1, dx < -60 ? base + 1 : (dx > 60 ? base - 1 : base)));
+        try { d.el.releasePointerCapture(d.id); } catch (e) { /* ignore */ }
+        d.el.style.scrollSnapType = '';
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.el.scrollTo({ left: target * w, behavior: calm ? 'auto' : 'smooth' });
+        this.suppress = true;
+        setTimeout(() => { this.suppress = false; }, 80);
+      },
+      pClick: (ev) => {
+        if (this.suppress) { ev.stopPropagation(); ev.preventDefault(); }
+      },
+      openCart: () => set({ sheet: true }), closeCart: () => set({ sheet: false })
+    };
+  }
+}
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="cravely">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>cravely</title>
-  <link rel="manifest" href="manifest.json">
-</head>
-<body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
-</body>
-</html>
+;(function(){
+const get=(s,p)=>p.trim().split('.').reduce((a,k)=>a==null?a:a[k],s);
+const tokRe=/<(\/?)(sc-if|sc-for)([^>]*)>/g;
+function parse(src){let pos=0;const root={children:[]};const st=[root];let m;tokRe.lastIndex=0;
+ while((m=tokRe.exec(src))){const top=st[st.length-1];if(m.index>pos)top.children.push({text:src.slice(pos,m.index)});pos=m.index+m[0].length;
+  if(m[1])st.pop();else{const n={tag:m[2],attrs:m[3],children:[]};top.children.push(n);st.push(n);}}
+ root.children.push({text:src.slice(pos)});return root;}
+const tree=parse(TPL);let H=[];
+const holes=(s,sc)=>s.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(_,p)=>{const v=get(sc,p);if(typeof v==='function'){H.push(v);return String(H.length-1);}return v==null?'':v;});
+function render(n,sc){let o='';for(const ch of n.children){
+ if(ch.text!==undefined){o+=holes(ch.text,sc);continue;}
+ if(ch.tag==='sc-if'){const v=get(sc,/value="\{\{\s*([^}]+?)\s*\}\}"/.exec(ch.attrs)[1]);if(v&&v!=='false')o+=render(ch,sc);}
+ else{const L=get(sc,/list="\{\{\s*([^}]+?)\s*\}\}"/.exec(ch.attrs)[1])||[];const as=/as="([^"]+)"/.exec(ch.attrs)[1];L.forEach((it,i)=>{o+=render(ch,{...sc,[as]:it,$index:i});});}}
+ return o;}
+const KEEP=new Set(['live']);
+function syncAttrs(a,b){
+ for(const {name,value} of [...b.attributes]){
+  if(name==='class'){const keep=[...a.classList].filter(c=>KEEP.has(c));const nv=b.className+(keep.length?' '+keep.join(' '):'');if(a.className!==nv)a.className=nv;}
+  else if(a.getAttribute(name)!==value)a.setAttribute(name,value);}
+ for(const {name} of [...a.attributes]) if(!b.hasAttribute(name)&&name!=='class') a.removeAttribute(name);
+ if(a.tagName==='svg'||a.namespaceURI!=='http://www.w3.org/1999/xhtml'){}
+}
+function morph(a,b){
+ const ac=[...a.childNodes],bc=[...b.childNodes];
+ for(let i=0;i<bc.length;i++){const x=ac[i],y=bc[i];
+  if(!x){a.appendChild(y.cloneNode(true));continue;}
+  if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName){a.replaceChild(y.cloneNode(true),x);continue;}
+  if(y.nodeType===3){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue;}
+  if(y.nodeType===1){syncAttrs(x,y);morph(x,y);}
+ }
+ while(a.childNodes.length>bc.length)a.removeChild(a.lastChild);
+}
+function wire(root){
+ root.querySelectorAll('*').forEach(el=>{
+  for(const at of [...el.attributes]){
+   let m=/^data-on-(\w+)$/.exec(at.name);
+   if(m){let t=m[1].toLowerCase(),cap=false;if(t.endsWith('capture')){t=t.slice(0,-7);cap=true;}
+    const key=t+(cap?'C':'');el._h=el._h||{};el._h[key]=H[+at.value];el._l=el._l||{};
+    if(!el._l[key]){el._l[key]=1;el.addEventListener(t,(ev)=>{const f=el._h[key];if(f)f(ev);},cap);}}
+   if(at.name==='data-ref'&&H[+at.value])H[+at.value](el);
+  }});
+}
+const root=document.getElementById('app');
+const comp=new Component();
+let pending=false;
+comp.__q=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;draw();});};
+function draw(){H=[];const html=render(tree,comp.renderVals());
+ const t=document.createElement('div');t.innerHTML=html;
+ if(!root.firstChild)root.innerHTML=html;else morph(root,t);
+ wire(root);}
+draw();
+if(comp.componentDidMount)comp.componentDidMount();
+})();</script></body></html>

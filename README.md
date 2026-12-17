@@ -1,5 +1,5 @@
-ï»¿# Cravely (hellomenu)
+# Cravely – diner menu prototype
 
-A reel-style restaurant menu: swipe sideways for categories, up and down for dishes, save dishes to a list.
+Static page (no build step): `index.html` plus `img/`. Served by GitHub Pages at https://nithish-kumar-design.github.io/hellomenu/
 
-Sample data and AI-generated sample food photos, for design testing only.
+`flutter_service_worker.js` is a retirement stub that clears the cache of the earlier Flutter build.
