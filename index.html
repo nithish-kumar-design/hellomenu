@@ -2,57 +2,66 @@
 <meta name="theme-color" content="#140D0A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140D0A'/%3E%3Cpath d='M22 14h20v38l-10-8-10 8z' fill='%23FFD24A'/%3E%3C/svg%3E">
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
+html,body{margin:0;background:#0F0E0C;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:none}
+html{scroll-snap-type:y mandatory}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+:root{--sa-top:min(env(safe-area-inset-top,0px),44px);--sa-right:min(env(safe-area-inset-right,0px),40px);--sa-bottom:min(env(safe-area-inset-bottom,0px),28px);--sa-left:min(env(safe-area-inset-left,0px),40px)}
+.px{height:100vh;height:100lvh;scroll-snap-align:start;scroll-snap-stop:always}
+.cv-inner #proxy{display:none}
+.cv-inner{scroll-snap-type:none}
+.cv-inner .fxc{overflow-y:auto!important;scroll-snap-type:y mandatory;overscroll-behavior-y:contain}
+.cv-inner .fxd{scroll-snap-align:start}
+@keyframes bob{0%,100%{transform:translateY(2px);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+.cue svg{animation:bob 1.6s ease-in-out infinite}
 button{font-family:inherit;cursor:pointer}
 .noscroll{scrollbar-width:none}
 .noscroll::-webkit-scrollbar{display:none}
-/* Scroll-driven motion: CSS only, opacity and transform only, no scripts while scrolling. Progressive enhancement: browsers without animation-timeline just show the static screen. */
-@keyframes fxPhoto{0%{transform:translateY(12%) scale(.86);opacity:.2}40%,60%{transform:none;opacity:1}100%{transform:translateY(-12%) scale(.86);opacity:.2}}
-@keyframes fxText{0%{transform:translateY(28px);opacity:0}40%,60%{transform:none;opacity:1}100%{transform:translateY(-28px);opacity:0}}
-@keyframes fxBd{0%{transform:translateY(-6%)}100%{transform:translateY(6%)}}
-@keyframes fxCat{0%{transform:translateX(14%);opacity:0}40%,60%{transform:none;opacity:1}100%{transform:translateX(-14%);opacity:0}}
-@supports (animation-timeline: view()) {
-.fxd{view-timeline:--dish block}
-.fxc{view-timeline:--cat inline}
-.fx-photo{animation:fxPhoto linear both;animation-timeline:--dish}
-.fx-text{animation:fxText linear both;animation-timeline:--dish}
-.fx-bd{animation:fxBd linear both;animation-timeline:--dish}
-.fx-cat{animation:fxCat linear both;animation-timeline:--cat}
+/* Zones: the photo is full-bleed at the top; the text zone, cue line and action band are fixed at the bottom. */
+.fxd{--ph:min(max(calc(min(100cqw,560px)*1.12),calc(100cqh - 330px)),72cqh);--tz:196px}
+.fx-photo{position:absolute;left:0;right:0;top:0;height:var(--ph);overflow:hidden}
+.mono{position:absolute;left:0;right:0;top:118px;bottom:70px;display:flex;align-items:center;justify-content:center}
+.ring{width:min(54cqw,220px);height:min(54cqw,220px);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:800;font-size:min(20cqw,88px);letter-spacing:.02em;color:rgba(255,255,255,.4);background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.band button:active,.cc:active,.more:active{transform:scale(.96)}
+.band button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tabs button:active{transform:scale(.94)}
+@container (max-height:700px){
+.fxd{--tz:168px}
+.nm{font-size:var(--nmc)!important}
+.ds{-webkit-line-clamp:2!important;font-size:14px!important}
 }
-/* Responsive layouts. Compact: short phones. Landscape: phone held sideways. */
-@container (max-height: 690px) {
-.rc{padding-top:108px!important}
-.rl{gap:8px!important}
-.rll{display:none!important}
-.rl button{width:48px!important;min-height:48px!important}
-.iz{--nm:var(--nmc)!important;height:calc(150px + max(16px, env(safe-area-inset-bottom, 0px)))!important;padding-bottom:max(16px, env(safe-area-inset-bottom, 0px))!important;gap:4px!important}
-.iz .nm{-webkit-line-clamp:var(--ncl)!important}
-.iz .pr{font-size:clamp(19px, 6cqw, 24px)!important}
-.iz .mt{font-size:11px!important}
-.iz .ds{-webkit-line-clamp:1!important;font-size:13px!important}
+@container (max-height:600px){
+.fxd{--tz:150px}
+.band button{height:44px!important}
+.cue{height:14px!important}
+.iz{gap:8px!important}
 }
-@container (max-height: 600px) {
-.rc{padding-top:100px!important}
-.rl button{width:44px!important;min-height:44px!important}
-.iz{height:calc(144px + max(12px, env(safe-area-inset-bottom, 0px)))!important;padding-bottom:max(12px, env(safe-area-inset-bottom, 0px))!important}
+/* Landscape phone: picture on the left, words and buttons on the right. */
+@container (max-height:520px) and (min-aspect-ratio:5/4){
+.fx-col{width:min(100%,920px)!important}
+.fx-photo{left:max(14px, var(--sa-left))!important;right:auto!important;top:calc(var(--sa-top) + 92px)!important;bottom:14px!important;height:auto!important;width:calc(100cqh - 106px - var(--sa-top))!important;border-radius:18px}
+.fx-photo .grad{display:none}
+.mono{top:0!important;bottom:0!important}
+.ring{width:min(70%,160px)!important;height:min(70%,160px)!important;font-size:48px!important}
+.iz{left:calc(max(14px, var(--sa-left)) + 100cqh - 106px - var(--sa-top) + 22px)!important;top:calc(var(--sa-top) + 92px)!important;padding-left:0!important;padding-bottom:14px!important}
+.tx{height:auto!important;flex:1 1 0!important;min-height:0!important}
+.nm{-webkit-line-clamp:3!important}
+.cue{display:none!important}
 }
-@container (max-height: 520px) and (min-aspect-ratio: 5/4) {
-.fx-cat{flex-direction:row!important;width:min(100%,900px)!important;padding-top:calc(env(safe-area-inset-top, 0px) + 88px)!important}
-.pz{flex:1 1 0!important}
-.rc{flex:none!important;width:min(52%,420px)!important;padding-top:12px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
-.rl{position:static!important;flex-direction:row!important;align-self:flex-start!important;margin:0 0 4px 12px!important;gap:8px!important;order:1}
-.rll{display:none!important}
-.rl button{width:48px!important;min-height:48px!important}
-.iz{order:2;height:auto!important;max-height:100%;--nm:var(--nmc)!important;padding-bottom:8px!important}
-.iz .nm{-webkit-line-clamp:3!important}
-.iz .pr{font-size:22px!important}
+@media (orientation:landscape) and (max-height:520px){
+.hdr{gap:2px!important;padding-bottom:6px!important}
+.hdr>div{width:min(100%,920px)!important}
+.h3{flex-direction:row!important;align-items:center!important}
+.h3 #tabs{order:1!important;flex:1 1 0!important;min-width:0!important;width:auto!important}
+.h3 .cc{order:2!important;margin-top:0!important;margin-left:8px}
 }
 @keyframes rise{0%{transform:translateY(26px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes settle{0%{transform:scale(1.16);opacity:.4}100%{transform:scale(1.04);opacity:1}}
-@keyframes lift{0%{transform:scale(.93) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes lift{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
 .cv-anim section:not(.live) .fx-t1,.cv-anim section:not(.live) .fx-t2,.cv-anim section:not(.live) .fx-t3,.cv-anim section:not(.live) .fx-t4{opacity:0}
 .cv-anim section.live .fx-t1{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .cv-anim section.live .fx-t2{animation:rise .5s cubic-bezier(.2,.8,.2,1) .07s both}
@@ -60,16 +69,12 @@ button{font-family:inherit;cursor:pointer}
 .cv-anim section.live .fx-t4{animation:rise .5s cubic-bezier(.2,.8,.2,1) .21s both}
 .cv-anim section.live .fx-img{animation:settle .8s cubic-bezier(.2,.8,.2,1) both}
 .cv-anim section.live .fx-ph{animation:lift .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes burst{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(0);opacity:0}14%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.35);opacity:1}28%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.9)}42%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.08)}56%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}78%{transform:translate(-50%,-62%) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(-50%,-110%) rotate(var(--r)) scale(.8);opacity:0}}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(0);opacity:0}14%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.25);opacity:1}28%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.96);opacity:1}70%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(-50%,-92%) rotate(var(--r)) scale(1.12);opacity:0}}
 .burst{position:absolute;left:0;top:0;animation:burst .9s cubic-bezier(.2,.8,.3,1) both}
-@keyframes spk{0%{transform:translate(-50%,-50%) scale(0);opacity:0}20%{opacity:1;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45)) scale(1)}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+@keyframes spk{0%{transform:translate(-50%,-50%) scale(0);opacity:0}20%{opacity:1;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45)) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}
 .spk{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;animation:spk .6s ease-out var(--d) both}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
 .bump{animation:bump .32s ease-out}
-.rl button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out}
-.rl button:active{transform:scale(.86)}
-#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#tabs button:active{transform:scale(.92)}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 .pop{animation:pop .3s ease-out}
 @keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -79,8 +84,8 @@ button{font-family:inherit;cursor:pointer}
 @keyframes phShim{to{transform:translateX(100%)}}
 @keyframes phPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
 .phld{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.phld svg{width:58%;height:58%;animation:phPulse 1.6s ease-in-out infinite}
-.phld::after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 70%);transform:translateX(-100%);animation:phShim 1.5s ease-in-out infinite}
+.phld svg{width:34%;height:34%;animation:phPulse 1.6s ease-in-out infinite;opacity:.5}
+.phld::after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 70%);transform:translateX(-100%);animation:phShim 1.5s ease-in-out infinite}
 @keyframes hintIn{from{opacity:0}to{opacity:1}}
 .hintIn{animation:hintIn .45s ease-out both}
 .hdot{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 8px rgba(255,255,255,.22),0 8px 26px rgba(0,0,0,.4)}
@@ -95,18 +100,16 @@ button{font-family:inherit;cursor:pointer}
 .hrip{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid #fff;animation:hRip 1.6s ease-out infinite}
 .hch1{animation:hCh 1.6s ease-in-out infinite}
 .hch2{animation:hCh 1.6s ease-in-out .25s infinite}
-@media (prefers-reduced-motion: reduce){.phld svg,.phld::after{animation:none!important}}
-@media (prefers-reduced-motion: reduce){.hdot,.hrip,.hch1,.hch2,.hintIn{animation:none!important}}
-@media (prefers-reduced-motion: reduce){.fx-photo,.fx-text,.fx-bd,.fx-cat,.fx-t1,.fx-t2,.fx-t3,.fx-t4,.fx-img,.fx-ph,.pop,.burst,.spk,.bump,.sheetUp,.fadeIn{animation:none!important}.rl button:active,#tabs button:active{transform:none}}
+@media (prefers-reduced-motion: reduce){.cue svg{animation:none!important}.phld svg,.phld::after{animation:none!important}.hdot,.hrip,.hch1,.hch2,.hintIn{animation:none!important}.fx-t1,.fx-t2,.fx-t3,.fx-t4,.fx-img,.fx-ph,.pop,.burst,.spk,.bump,.sheetUp,.fadeIn{animation:none!important}.cv-anim section:not(.live) .fx-t1,.cv-anim section:not(.live) .fx-t2,.cv-anim section:not(.live) .fx-t3,.cv-anim section:not(.live) .fx-t4{opacity:1!important}}
 </style>
 
-<style>html,body{margin:0;height:100%;background:#0b0705}#app{height:100%;position:relative;overflow:hidden;max-width:430px;margin:0 auto;container-type:size}</style><script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
+<style>html,body{margin:0;background:#0F0E0C}#app{position:relative}</style><script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
 </head><body><div id="app"></div>
 <script>
-const TPL="\r\n\r\n<div style=\"position:relative;width:100%;height:100dvh;overflow:hidden;background:#140D0A;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;color:#fff\">\r\n\r\n<sc-if value=\"{{isReel}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div id=\"reel-pager\" data-ref=\"{{setPager}}\" data-on-Scroll=\"{{onPager}}\" data-on-PointerDown=\"{{pDown}}\" data-on-PointerMove=\"{{pMove}}\" data-on-PointerUp=\"{{pUp}}\" data-on-PointerCancel=\"{{pUp}}\" data-on-ClickCapture=\"{{pClick}}\" class=\"noscroll\" style=\"cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain\">\r\n<sc-for list=\"{{panels}}\" as=\"p\" hint-placeholder-count=\"2\">\r\n<div class=\"noscroll fxc\" style=\"flex:none;width:100%;height:100%;container-type:size;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;scroll-snap-type:y mandatory;overscroll-behavior-y:contain\">\r\n<sc-for list=\"{{p.dishes}}\" as=\"d\" hint-placeholder-count=\"2\">\r\n<section class=\"fxd\" data-on-Click=\"{{d.tap}}\" style=\"touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;height:100%;scroll-snap-align:start;overflow:hidden;background:{{d.bg}}\">\r\n<sc-if value=\"{{d.hasPhoto}}\" hint-placeholder-val=\"{{ true }}\"><img class=\"fx-bd\" src=\"{{d.thumb}}\" alt=\"\" aria-hidden=\"true\" style=\"position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(10px) saturate(1.3) brightness(.5)\"><div style=\"position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.25) 45%,rgba(0,0,0,.7))\"></div></sc-if>\r\n<div class=\"fx-cat\" style=\"position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:min(100%,560px);padding:calc(env(safe-area-inset-top, 0px) + 96px) 0 0;display:flex;flex-direction:column;box-sizing:border-box\">\r\n<div class=\"pz\" style=\"position:relative;flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;padding:8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px))\">\r\n<sc-if value=\"{{d.hasPhoto}}\" hint-placeholder-val=\"{{ true }}\"><div class=\"fx-photo\" style=\"width:min(100cqw,100cqh,520px);aspect-ratio:1/1;border-radius:24px;overflow:hidden;position:relative;background:{{d.bg}};box-shadow:0 14px 40px rgba(0,0,0,.45)\"><div class=\"phld\" aria-hidden=\"true\"><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"104\" cy=\"100\" r=\"52\"/><circle cx=\"104\" cy=\"100\" r=\"34\"/><path d=\"M22 52v26M30 52v26M38 52v26M22 78a8 8 0 0 0 16 0M30 86v66\"/><path d=\"M174 52c-14 8-14 46 0 54v46\"/></svg></div><img class=\"fx-img\" loading=\"lazy\" decoding=\"async\" src=\"{{d.img}}\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)\"></div></sc-if>\r\n<sc-if value=\"{{d.noPhoto}}\" hint-placeholder-val=\"{{ false }}\"><div class=\"fx-photo\" style=\"width:min(78cqw,78cqh,420px);aspect-ratio:1/1\"><svg class=\"fx-ph\" viewBox=\"0 0 200 200\" style=\"width:100%;height:100%\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"104\" cy=\"100\" r=\"52\"/><circle cx=\"104\" cy=\"100\" r=\"34\"/><path d=\"M22 52v26M30 52v26M38 52v26M22 78a8 8 0 0 0 16 0M30 86v66\"/><path d=\"M174 52c-14 8-14 46 0 54v46\"/></svg></div></sc-if>\r\n\r\n</div>\r\n<div class=\"rc\" style=\"flex:none;position:relative;padding-top:136px\">\r\n<div class=\"fx-text rl\" style=\"position:absolute;top:0;right:calc(max(16px, env(safe-area-inset-right, 0px)) - 12px);display:flex;flex-direction:column;align-items:center;gap:14px\"><button aria-label=\"{{d.wishLabel}}\" aria-pressed=\"{{d.wished}}\" data-on-Click=\"{{d.wish}}\" style=\"width:56px;min-height:56px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))\"><svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" aria-hidden=\"true\"><g class=\"{{d.pop}}\" style=\"transform-box:fill-box;transform-origin:center\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"{{d.wishFill}}\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g></svg><span class=\"rll\" style=\"font-size:11px;font-weight:600;line-height:1.1\">{{d.wishText}}</span></button><button aria-label=\"{{listAria}}\" data-on-Click=\"{{openCart}}\" style=\"width:56px;min-height:56px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))\"><span style=\"position:relative;display:inline-flex;width:32px;height:32px\"><svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" aria-hidden=\"true\"><g class=\"{{bumpClass}}\" style=\"transform-box:fill-box;transform-origin:center\"><path d=\"M9 4h6v3H9zM7 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1M9 12h6M9 16h4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg><sc-if value=\"{{hasCount}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" class=\"cbadge {{bumpClass}}\" style=\"position:absolute;top:-8px;right:-11px;min-width:22px;height:22px;box-sizing:border-box;padding:0 6px;border-radius:11px;background:#FFD24A;color:#231A12;font-size:13px;font-weight:800;line-height:22px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px rgba(20,13,10,.85),0 3px 8px rgba(0,0,0,.4);pointer-events:none\">{{countBadge}}</span></sc-if></span><span class=\"rll\" style=\"font-size:11px;font-weight:600;line-height:1.1\">{{listCountLabel}}</span></button></div>\r\n<div class=\"iz\" dir=\"{{d.dir}}\" style=\"--nm:{{d.nm}};--nmc:{{d.nmc}};--ncl:{{d.ncl}};box-sizing:border-box;flex:none;height:calc(196px + max(20px, env(safe-area-inset-bottom, 0px)));padding:8px max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px\">\r\n<span class=\"mt fx-t1\" role=\"img\" aria-label=\"{{d.dietLabel}}\" style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:rgba(255,255,255,.85)\"><span aria-hidden=\"true\" style=\"flex:none;width:14px;height:14px;border:2px solid {{d.dietColor}};border-radius:3px;display:flex;align-items:center;justify-content:center;box-sizing:border-box\"><span style=\"width:6px;height:6px;border-radius:50%;background:{{d.dietColor}}\"></span></span>{{d.dietShort}}</span>\r\n<span class=\"nm fx-t2\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:var(--nm);line-height:1.2;text-align:start;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden\">{{d.name}}</span>\r\n<sc-if value=\"{{d.hasPrice}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"pr fx-t3\" style=\"font-weight:800;font-size:clamp(24px, 7cqw, 30px);line-height:1.2;color:#FFD24A;white-space:nowrap;font-variant-numeric:tabular-nums;unicode-bidi:isolate\">{{d.priceText}}</span></sc-if>\r\n<sc-if value=\"{{d.hasSub}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"ds fx-t4\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-size:14px;line-height:1.4;text-align:start;color:rgba(255,255,255,.82);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{d.sub}}</span></sc-if>\r\n</div>\r\n</div>\r\n</div>\r\n<sc-if value=\"{{d.bursting}}\" hint-placeholder-val=\"{{ false }}\"><div aria-hidden=\"true\" style=\"position:absolute;left:{{d.bx}}px;top:{{d.by}}px;width:0;height:0;pointer-events:none\"><svg class=\"burst\" viewBox=\"0 0 24 24\" width=\"124\" height=\"124\" style=\"--r:{{d.br}}deg\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" style=\"filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))\"/></svg><i class=\"spk\" style=\"--dx:79px;--dy:33px;--d:0ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:24px;--dy:57px;--d:12ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-33px;--dy:79px;--d:24ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:-57px;--dy:24px;--d:36ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-79px;--dy:-33px;--d:48ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:-24px;--dy:-57px;--d:60ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:33px;--dy:-79px;--d:72ms;background:#FFD24A\"></i><i class=\"spk\" style=\"--dx:57px;--dy:-24px;--d:84ms;background:#fff\"></i></div></sc-if>\r\n</section>\r\n</sc-for>\r\n</div>\r\n</sc-for>\r\n</div>\r\n</sc-if>\r\n\r\n<div style=\"position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top, 0px) + 8px) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;background:{{headerBg}};color:{{ink}}\">\r\n<div style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:14px;height:20px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)\">\r\n<span dir=\"auto\" style=\"flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:700;font-size:15px;line-height:20px;letter-spacing:.005em\">{{restName}}</span>\r\n<span role=\"status\" aria-label=\"{{posAria}}\" style=\"flex:none;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:rgba(255,255,255,.72);white-space:nowrap\"><b style=\"font-weight:800;font-size:15px;color:#fff\">{{posNum}}</b> / {{posTotal}}</span>\r\n</div>\r\n<div aria-hidden=\"true\" style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px\"><div style=\"height:2px;border-radius:1px;background:rgba(255,255,255,.28);overflow:hidden\"><div style=\"height:100%;width:{{posPct}}%;background:#fff;border-radius:1px;transition:width .25s ease-out\"></div></div></div>\r\n<div id=\"tabs\" class=\"noscroll\" style=\"flex:none;width:min(100%,560px);display:flex;gap:8px;overflow-x:auto\">\r\n<sc-for list=\"{{chips}}\" as=\"c\" hint-placeholder-count=\"4\">\r\n<button data-on-Click=\"{{c.pick}}\" aria-pressed=\"{{c.active}}\" style=\"flex:none;height:44px;padding:0 18px;border-radius:22px;border:0;font-size:15px;font-weight:600;transition:background-color .2s,color .2s,transform .1s ease-out;{{c.style}}\">{{c.label}}</button>\r\n</sc-for>\r\n</div>\r\n</div>\r\n\r\n<sc-if value=\"{{hintOn}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div aria-hidden=\"true\" class=\"hintIn\" style=\"position:absolute;left:0;right:0;top:0;bottom:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, rgba(12,8,6,.55), rgba(12,8,6,.78))\">\r\n<div style=\"position:relative;width:200px;height:210px\">\r\n<sc-if value=\"{{hintS0}}\" hint-placeholder-val=\"{{ true }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;left:83px;top:6px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch1\" d=\"M6 15l6-6 6 6\"/><path class=\"hch2\" d=\"M6 21l6-6 6 6\" transform=\"translate(0,-3)\"/></svg>\r\n<i class=\"hdot hUp\"></i></div></sc-if>\r\n<sc-if value=\"{{hintS1}}\" hint-placeholder-val=\"{{ false }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;left:8px;top:88px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch1\" d=\"M15 6l-6 6 6 6\"/></svg>\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;right:8px;top:88px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch2\" d=\"M9 6l6 6-6 6\"/></svg>\r\n<i class=\"hdot hSide\"></i></div></sc-if>\r\n<sc-if value=\"{{hintS2}}\" hint-placeholder-val=\"{{ false }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<i class=\"hrip\"></i><i class=\"hrip\" style=\"animation-delay:.32s\"></i>\r\n<i class=\"hdot hTap\"></i></div></sc-if>\r\n</div>\r\n<div class=\"hcap\" style=\"margin-top:6px;max-width:min(86%,340px);padding:13px 22px;border-radius:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;text-align:center;font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.4)\">{{hintText}}</div>\r\n<div style=\"margin-top:16px;display:flex;gap:8px\"><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD0}};transition:opacity .3s\"></i><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD1}};transition:opacity .3s\"></i><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD2}};transition:opacity .3s\"></i></div>\r\n<div style=\"margin-top:14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:.02em\">Touch anywhere to begin</div>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{sheet}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div class=\"fadeIn\" style=\"position:absolute;inset:0;z-index:10;background:rgba(10,6,4,.6)\">\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"position:absolute;inset:0;border:0;background:transparent\"></button>\r\n<div class=\"sheetUp\" style=\"position:absolute;left:0;right:0;bottom:0;max-height:82%;display:flex;flex-direction:column;background:#FBF6EE;color:#231A12;border-radius:26px 26px 0 0;overflow:hidden\">\r\n\r\n<div style=\"flex:none;display:flex;align-items:center;gap:8px;padding:18px max(20px, env(safe-area-inset-right, 0px)) 8px max(20px, env(safe-area-inset-left, 0px))\">\r\n<div style=\"flex:1;min-width:0;display:flex;flex-direction:column\"><div style=\"display:flex;align-items:center;gap:10px\"><span style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:800;font-size:26px;line-height:1.2\">My list</span><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" style=\"min-width:28px;height:28px;box-sizing:border-box;padding:0 8px;border-radius:14px;background:#FFD24A;color:#231A12;font-size:16px;font-weight:800;line-height:28px;text-align:center;font-variant-numeric:tabular-nums\">{{countBadge}}</span></sc-if></div><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span style=\"font-size:14px;color:#6B5D4D\">{{countText}}</span></sc-if></div>\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><button data-on-Click=\"{{clearAll}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;border-radius:22px;background:transparent;color:#6B5D4D;font-size:15px;font-weight:600\">Clear</button></sc-if>\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #E6DAC6\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#231A12\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n\r\n<sc-if value=\"{{noLines}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div style=\"flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:28px max(24px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px))\">\r\n<svg viewBox=\"0 0 24 24\" width=\"44\" height=\"44\" aria-hidden=\"true\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"none\" stroke=\"#8A7B68\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>\r\n<span style=\"font-weight:700;font-size:18px\">Your list is empty</span>\r\n<span style=\"font-size:15px;line-height:1.4;color:#6B5D4D\">Tap Save on any dish to add it here.</span>\r\n<button data-on-Click=\"{{closeCart}}\" style=\"margin-top:8px;height:52px;padding:0 28px;border-radius:26px;border:0;background:#231A12;color:#fff;font-size:16px;font-weight:700\">Browse the menu</button>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div class=\"noscroll\" style=\"flex:1;min-height:0;overflow-y:auto;padding:0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px))\">\r\n<sc-for list=\"{{lines}}\" as=\"l\" hint-placeholder-count=\"3\">\r\n<div dir=\"{{l.dir}}\" style=\"display:flex;align-items:center;gap:4px;min-height:60px;border-bottom:1px solid #EADFCB\">\r\n<button aria-label=\"{{l.goLabel}}\" data-on-Click=\"{{l.go}}\" style=\"flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 0;border:0;background:transparent;color:#231A12;text-align:start\">\r\n<span role=\"img\" aria-label=\"{{l.dietLabel}}\" style=\"flex:none;width:16px;height:16px;border:2px solid {{l.dietColor}};border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box\"><span style=\"width:7px;height:7px;border-radius:50%;background:{{l.dietColor}}\"></span></span>\r\n<span style=\"flex:1;min-width:0;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{l.name}}</span>\r\n<span style=\"flex:none;font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums\">{{l.priceText}}</span>\r\n</button>\r\n<button aria-label=\"{{l.removeLabel}}\" data-on-Click=\"{{l.remove}}\" style=\"flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#6B5D4D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n</sc-for>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasUndo}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div role=\"status\" aria-live=\"polite\" class=\"fadeIn\" style=\"flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));padding:0 4px 0 16px;min-height:44px;border-radius:22px;background:#231A12;color:#fff;font-size:14px;font-weight:600\"><span style=\"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">{{undoText}}</span><button data-on-Click=\"{{undoRemove}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;background:transparent;color:#FFD24A;font-size:14px;font-weight:700\">Undo</button></div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div style=\"flex:none;padding:14px max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));display:flex;flex-direction:column;gap:12px\">\r\n<div style=\"display:flex;align-items:baseline;justify-content:space-between;gap:12px\"><span style=\"font-size:15px;font-weight:600;color:#6B5D4D\">{{totalLabel}}</span><span style=\"font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums\">{{totalText}}</span></div>\r\n<button data-on-Click=\"{{closeCart}}\" style=\"width:100%;height:56px;border-radius:28px;border:0;background:#231A12;color:#fff;font-size:17px;font-weight:700\">Keep browsing</button>\r\n<span style=\"text-align:center;font-size:12px;color:#6B5D4D\">Made with <strong style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:800;color:#231A12\">Cravely</strong></span>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n";
+const TPL="\r\n\r\n<div id=\"cv-root\">\r\n<div id=\"stage\" style=\"position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#0F0E0C;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;color:#fff;--ac:{{accent}}\">\r\n\r\n<div id=\"reel-pager\" data-ref=\"{{setPager}}\" data-on-Scroll=\"{{onPager}}\" data-on-PointerDown=\"{{pDown}}\" data-on-PointerMove=\"{{pMove}}\" data-on-PointerUp=\"{{pUp}}\" data-on-PointerCancel=\"{{pUp}}\" data-on-ClickCapture=\"{{pClick}}\" class=\"noscroll\" style=\"cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;overscroll-behavior-y:auto\">\r\n<sc-for list=\"{{panels}}\" as=\"p\" hint-placeholder-count=\"2\">\r\n<div class=\"noscroll fxc\" style=\"flex:none;width:100%;height:100%;container-type:size;overflow-y:hidden;scroll-snap-align:start;scroll-snap-stop:always\">\r\n<sc-for list=\"{{p.dishes}}\" as=\"d\" hint-placeholder-count=\"2\">\r\n<section class=\"fxd\" data-on-Click=\"{{d.tap}}\" style=\"touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;height:100%;overflow:hidden;background:{{d.tint}}\">\r\n<div class=\"fx-col\" style=\"position:relative;width:min(100%,560px);height:100%;margin:0 auto\">\r\n<div class=\"fx-photo\" style=\"background:radial-gradient(circle at 50% 42%,{{d.glowC}} 0,{{d.tint}} 74%)\">\r\n<sc-if value=\"{{d.hasPhoto}}\" hint-placeholder-val=\"{{ true }}\"><div class=\"phld\" aria-hidden=\"true\"><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"48\" width=\"132\" height=\"104\" rx=\"16\"/><circle cx=\"76\" cy=\"86\" r=\"11\"/><path d=\"M40 140l40-38 28 26 20-18 32 30\"/></svg></div><img class=\"fx-img\" loading=\"lazy\" decoding=\"async\" src=\"{{d.img}}\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)\"></sc-if>\r\n<sc-if value=\"{{d.noPhoto}}\" hint-placeholder-val=\"{{ false }}\"><div class=\"mono\" aria-hidden=\"true\"><div class=\"fx-ph ring\">{{d.initials}}</div></div></sc-if>\r\n<div class=\"grad\" style=\"position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 28%,{{d.tint0}} 52%,{{d.tint}} 100%)\"></div>\r\n</div>\r\n<div class=\"iz\" dir=\"{{d.dir}}\" style=\"--nm:{{d.nm}};--nmc:{{d.nmc}};position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:0 max(18px, var(--sa-right)) max(14px, var(--sa-bottom)) max(18px, var(--sa-left));display:flex;flex-direction:column;gap:10px\">\r\n<div class=\"tx\" style=\"height:var(--tz);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden\">\r\n<sc-if value=\"{{d.hasMore}}\" hint-placeholder-val=\"{{ false }}\"><div class=\"fx-t1\" style=\"display:flex;justify-content:flex-end;min-height:22px\"><button class=\"more\" aria-label=\"Show full details of {{d.name}}\" data-on-Click=\"{{d.openMore}}\" style=\"flex:none;height:44px;margin:-11px -8px -11px 0;padding:0 8px;border:0;background:transparent;color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.02em\">More &rsaquo;</button></div></sc-if>\r\n<span class=\"nm fx-t2\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:var(--nm);line-height:1.12;letter-spacing:-.005em;text-align:start;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 14px rgba(0,0,0,.35)\">{{d.name}}</span>\r\n<sc-if value=\"{{d.hasPrice}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"pr fx-t3\" style=\"font-weight:800;font-size:clamp(22px, 6.8cqw, 28px);line-height:1.2;color:var(--ac);font-variant-numeric:tabular-nums;unicode-bidi:isolate;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{d.priceText}}</span></sc-if>\r\n<sc-if value=\"{{d.hasSub}}\" hint-placeholder-val=\"{{ true }}\"><span class=\"ds fx-t4\" lang=\"{{d.lang}}\" style=\"align-self:stretch;font-size:15px;line-height:1.4;text-align:start;color:rgba(255,255,255,.86);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden\">{{d.sub}}</span></sc-if>\r\n</div>\r\n<div class=\"cue\" style=\"height:18px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.68)\"><sc-if value=\"{{d.hasCue}}\" hint-placeholder-val=\"{{ false }}\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 15l6-6 6 6\"/></svg><span>{{d.cue}}</span></sc-if></div>\r\n<div class=\"band\" style=\"display:flex;gap:10px\">\r\n<button class=\"sv\" aria-label=\"{{d.wishLabel}}\" aria-pressed=\"{{d.wished}}\" data-on-Click=\"{{d.wish}}\" style=\"flex:1;min-width:0;height:48px;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;font-family:inherit;transition:background-color .2s,color .2s,transform .1s ease-out;{{d.saveStyle}}\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><g class=\"{{d.pop}}\" style=\"transform-box:fill-box;transform-origin:center\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"{{d.wishFill}}\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g></svg><span>{{d.wishText}}</span></button>\r\n<button class=\"ml\" aria-label=\"{{listAria}}\" data-on-Click=\"{{openCart}}\" style=\"flex:1.1;min-width:0;height:48px;border-radius:24px;border:0;background:#FFFFFF;color:#17120A;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;font-family:inherit;transition:transform .1s ease-out\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 6.5h10M10 12h10M10 17.5h10\"/><path d=\"M3.8 6.6l1.2 1.2 2.2-2.4M3.8 12.1l1.2 1.2 2.2-2.4M3.8 17.6l1.2 1.2 2.2-2.4\"/></svg><span>My list</span><sc-if value=\"{{hasCount}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" class=\"cbadge {{bumpClass}}\" style=\"min-width:24px;height:24px;box-sizing:border-box;padding:0 7px;border-radius:12px;background:#17120A;color:#fff;font-size:13px;font-weight:800;line-height:24px;text-align:center;font-variant-numeric:tabular-nums\">{{countBadge}}</span></sc-if></button>\r\n</div>\r\n</div>\r\n</div>\r\n<sc-if value=\"{{d.bursting}}\" hint-placeholder-val=\"{{ false }}\"><div aria-hidden=\"true\" style=\"position:absolute;left:{{d.bx}}px;top:{{d.by}}px;width:0;height:0;pointer-events:none\"><svg class=\"burst\" viewBox=\"0 0 24 24\" width=\"124\" height=\"124\" style=\"--r:{{d.br}}deg\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" style=\"filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))\"/></svg><i class=\"spk\" style=\"--dx:79px;--dy:33px;--d:0ms;background:var(--ac)\"></i><i class=\"spk\" style=\"--dx:24px;--dy:57px;--d:12ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-33px;--dy:79px;--d:24ms;background:var(--ac)\"></i><i class=\"spk\" style=\"--dx:-57px;--dy:24px;--d:36ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:-79px;--dy:-33px;--d:48ms;background:var(--ac)\"></i><i class=\"spk\" style=\"--dx:-24px;--dy:-57px;--d:60ms;background:#fff\"></i><i class=\"spk\" style=\"--dx:33px;--dy:-79px;--d:72ms;background:var(--ac)\"></i><i class=\"spk\" style=\"--dx:57px;--dy:-24px;--d:84ms;background:#fff\"></i></div></sc-if>\r\n</section>\r\n</sc-for>\r\n</div>\r\n</sc-for>\r\n</div>\r\n\r\n<div class=\"hdr\" style=\"position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(var(--sa-top) + 8px) max(14px, var(--sa-right)) 14px max(14px, var(--sa-left));box-sizing:border-box;background:linear-gradient(rgba(8,7,6,.8) 0,rgba(8,7,6,.5) 62%,rgba(8,7,6,0));color:#fff;pointer-events:none\">\r\n<div style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:14px\">\r\n<span dir=\"auto\" style=\"flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:700;font-size:15px;line-height:20px;letter-spacing:.005em\">{{restName}}</span>\r\n<span role=\"status\" aria-label=\"{{posAria}}\" style=\"flex:none;font-size:13px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:rgba(255,255,255,.74);white-space:nowrap\"><b style=\"font-weight:800;font-size:15px;color:#fff\">{{posNum}}</b> / {{posTotal}}</span>\r\n</div>\r\n<div aria-hidden=\"true\" style=\"width:min(100%,560px);box-sizing:border-box;padding:0 6px\"><div style=\"height:2px;border-radius:1px;background:rgba(255,255,255,.26);overflow:hidden\"><div style=\"height:100%;width:{{posPct}}%;background:var(--ac);border-radius:1px;transition:width .25s ease-out\"></div></div></div>\r\n<div class=\"h3\" style=\"width:min(100%,560px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto\">\r\n<div id=\"tabs\" class=\"noscroll\" style=\"flex:none;width:100%;display:flex;gap:2px;overflow-x:auto;order:1\">\r\n<sc-for list=\"{{chips}}\" as=\"c\" hint-placeholder-count=\"4\">\r\n<button class=\"tb\" data-on-Click=\"{{c.pick}}\" aria-pressed=\"{{c.active}}\" style=\"flex:none;height:44px;padding:0 2px;border:0;background:transparent;touch-action:manipulation\"><span style=\"display:block;height:32px;line-height:32px;padding:0 13px;border-radius:16px;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s;{{c.style}}\">{{c.label}}</span></button>\r\n</sc-for>\r\n</div>\r\n</div>\r\n</div>\r\n\r\n<sc-if value=\"{{hintOn}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div aria-hidden=\"true\" class=\"hintIn\" style=\"position:absolute;left:0;right:0;top:0;bottom:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, rgba(12,8,6,.55), rgba(12,8,6,.78))\">\r\n<div style=\"position:relative;width:200px;height:210px\">\r\n<sc-if value=\"{{hintS0}}\" hint-placeholder-val=\"{{ true }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;left:83px;top:6px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch1\" d=\"M6 15l6-6 6 6\"/><path class=\"hch2\" d=\"M6 21l6-6 6 6\" transform=\"translate(0,-3)\"/></svg>\r\n<i class=\"hdot hUp\"></i></div></sc-if>\r\n<sc-if value=\"{{hintS1}}\" hint-placeholder-val=\"{{ false }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;left:8px;top:88px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch1\" d=\"M15 6l-6 6 6 6\"/></svg>\r\n<svg viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" style=\"position:absolute;right:8px;top:88px\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"hch2\" d=\"M9 6l6 6-6 6\"/></svg>\r\n<i class=\"hdot hSide\"></i></div></sc-if>\r\n<sc-if value=\"{{hintS2}}\" hint-placeholder-val=\"{{ false }}\"><div style=\"position:absolute;left:0;right:0;top:0;bottom:0\">\r\n<i class=\"hrip\"></i><i class=\"hrip\" style=\"animation-delay:.32s\"></i>\r\n<i class=\"hdot hTap\"></i></div></sc-if>\r\n</div>\r\n<div class=\"hcap\" style=\"margin-top:6px;max-width:min(86%,340px);padding:13px 22px;border-radius:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;text-align:center;font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.4)\">{{hintText}}</div>\r\n<div style=\"margin-top:16px;display:flex;gap:8px\"><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD0}};transition:opacity .3s\"></i><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD1}};transition:opacity .3s\"></i><i style=\"width:8px;height:8px;border-radius:4px;background:#fff;opacity:{{hintD2}};transition:opacity .3s\"></i></div>\r\n<div style=\"margin-top:14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:.02em\">Touch anywhere to begin</div>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{moreOpen}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div class=\"fadeIn\" style=\"position:absolute;left:0;right:0;top:0;bottom:0;z-index:10;background:rgba(6,5,4,.64)\">\r\n<button aria-label=\"Close details\" data-on-Click=\"{{closeMore}}\" style=\"position:absolute;left:0;right:0;top:0;bottom:0;border:0;background:transparent\"></button>\r\n<div class=\"sheetUp\" dir=\"{{more.dir}}\" style=\"position:absolute;left:0;right:0;margin:0 auto;width:min(100%,560px);bottom:0;display:flex;flex-direction:column;background:#1B1916;color:#F5F1EA;border-radius:26px 26px 0 0;overflow:hidden;max-height:84%\">\r\n<div style=\"flex:none;display:flex;align-items:center;gap:8px;padding:14px max(20px, var(--sa-right)) 0 max(20px, var(--sa-left))\">\r\n<span style=\"flex:1;min-width:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)\">Full details</span>\r\n<button aria-label=\"Close details\" data-on-Click=\"{{closeMore}}\" style=\"flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n<div class=\"noscroll\" style=\"flex:1;min-height:0;overflow-y:auto;padding:4px max(20px, var(--sa-right)) 8px max(20px, var(--sa-left));display:flex;flex-direction:column;gap:10px\">\r\n<span lang=\"{{more.lang}}\" style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.15;overflow-wrap:anywhere\">{{more.name}}</span>\r\n<sc-if value=\"{{more.hasPrice}}\" hint-placeholder-val=\"{{ true }}\"><span style=\"display:flex;align-items:baseline;gap:7px\"><span style=\"font-weight:800;font-size:26px;color:var(--ac);font-variant-numeric:tabular-nums;unicode-bidi:isolate\">{{more.priceText}}</span></span></sc-if>\r\n<sc-if value=\"{{more.hasSub}}\" hint-placeholder-val=\"{{ true }}\"><span lang=\"{{more.lang}}\" style=\"font-size:16px;line-height:1.5;color:rgba(255,255,255,.86);overflow-wrap:anywhere\">{{more.sub}}</span></sc-if>\r\n</div>\r\n<div style=\"flex:none;padding:12px max(20px, var(--sa-right)) max(18px, var(--sa-bottom)) max(20px, var(--sa-left))\">\r\n<button data-on-Click=\"{{more.wish}}\" aria-pressed=\"{{more.wished}}\" style=\"width:100%;height:52px;border-radius:26px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;font-family:inherit;{{more.saveStyle}}\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"{{more.wishFill}}\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><span>{{more.wishText}}</span></button>\r\n</div>\r\n</div>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{sheet}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div class=\"fadeIn\" style=\"position:absolute;inset:0;z-index:10;background:rgba(6,5,4,.64)\">\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"position:absolute;inset:0;border:0;background:transparent\"></button>\r\n<div class=\"sheetUp\" style=\"position:absolute;left:0;right:0;margin:0 auto;width:min(100%,560px);bottom:0;max-height:82%;display:flex;flex-direction:column;background:#1B1916;color:#F5F1EA;border-radius:26px 26px 0 0;overflow:hidden\">\r\n\r\n<div style=\"flex:none;display:flex;align-items:center;gap:8px;padding:18px max(20px, var(--sa-right)) 8px max(20px, var(--sa-left))\">\r\n<div style=\"flex:1;min-width:0;display:flex;flex-direction:column\"><div style=\"display:flex;align-items:center;gap:10px\"><span style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;font-weight:800;font-size:26px;line-height:1.2\">My list</span><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span aria-hidden=\"true\" style=\"min-width:28px;height:28px;box-sizing:border-box;padding:0 8px;border-radius:14px;background:var(--ac);color:#17120A;font-size:16px;font-weight:800;line-height:28px;text-align:center;font-variant-numeric:tabular-nums\">{{countBadge}}</span></sc-if></div><sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><span style=\"font-size:14px;color:rgba(255,255,255,.62)\">{{countText}}</span></sc-if></div>\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\"><button data-on-Click=\"{{clearAll}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;border-radius:22px;background:transparent;color:rgba(255,255,255,.62);font-size:15px;font-weight:600\">Clear</button></sc-if>\r\n<button aria-label=\"Close my list\" data-on-Click=\"{{closeCart}}\" style=\"flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n\r\n<sc-if value=\"{{noLines}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div style=\"flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:28px max(24px, var(--sa-right)) max(28px, var(--sa-bottom)) max(24px, var(--sa-left))\">\r\n<svg viewBox=\"0 0 24 24\" width=\"44\" height=\"44\" aria-hidden=\"true\"><path d=\"M7 4h10v16l-5-4-5 4z\" fill=\"none\" stroke=\"rgba(255,255,255,.5)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>\r\n<span style=\"font-weight:700;font-size:18px\">Your list is empty</span>\r\n<span style=\"font-size:15px;line-height:1.4;color:rgba(255,255,255,.62)\">Tap Save on any item to add it here.</span>\r\n<button data-on-Click=\"{{closeCart}}\" style=\"margin-top:8px;height:52px;padding:0 28px;border-radius:26px;border:0;background:var(--ac);color:#17120A;font-size:16px;font-weight:700\">Browse the menu</button>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div class=\"noscroll\" style=\"flex:1;min-height:0;overflow-y:auto;padding:0 max(20px, var(--sa-right)) 0 max(20px, var(--sa-left))\">\r\n<sc-for list=\"{{lines}}\" as=\"l\" hint-placeholder-count=\"3\">\r\n<div dir=\"{{l.dir}}\" style=\"display:flex;align-items:center;gap:4px;min-height:60px;border-bottom:1px solid rgba(255,255,255,.1)\">\r\n<button aria-label=\"{{l.goLabel}}\" data-on-Click=\"{{l.go}}\" style=\"flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 0;border:0;background:transparent;color:#F5F1EA;text-align:start\">\r\n\r\n<span style=\"flex:1;min-width:0;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">{{l.name}}</span>\r\n<span style=\"flex:none;font-weight:700;font-size:17px;max-width:42%;text-align:end;overflow-wrap:anywhere;font-variant-numeric:tabular-nums\">{{l.priceText}}</span>\r\n</button>\r\n<button aria-label=\"{{l.removeLabel}}\" data-on-Click=\"{{l.remove}}\" style=\"flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"rgba(255,255,255,.62)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></button>\r\n</div>\r\n</sc-for>\r\n</div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasUndo}}\" hint-placeholder-val=\"{{ false }}\">\r\n<div role=\"status\" aria-live=\"polite\" class=\"fadeIn\" style=\"flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px max(20px, var(--sa-right)) 0 max(20px, var(--sa-left));padding:0 4px 0 16px;min-height:44px;border-radius:22px;background:#2E2B26;color:#fff;font-size:14px;font-weight:600\"><span style=\"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">{{undoText}}</span><button data-on-Click=\"{{undoRemove}}\" style=\"flex:none;height:44px;padding:0 14px;border:0;background:transparent;color:var(--ac);font-size:14px;font-weight:700\">Undo</button></div>\r\n</sc-if>\r\n\r\n<sc-if value=\"{{hasLines}}\" hint-placeholder-val=\"{{ true }}\">\r\n<div style=\"flex:none;padding:14px max(20px, var(--sa-right)) max(20px, var(--sa-bottom)) max(20px, var(--sa-left));display:flex;flex-direction:column;gap:12px\">\r\n\r\n<button data-on-Click=\"{{closeCart}}\" style=\"width:100%;height:56px;border-radius:28px;border:0;background:var(--ac);color:#17120A;font-size:17px;font-weight:700\">Keep browsing</button>\r\n<span style=\"text-align:center;font-size:12px;color:rgba(255,255,255,.62)\">Made with <strong style=\"font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:800;color:#F5F1EA\">Cravely</strong></span>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n</div>\r\n</sc-if>\r\n\r\n</div>\r\n<div id=\"proxy\" aria-hidden=\"true\" style=\"position:relative;width:1px;pointer-events:none\">\r\n<sc-for list=\"{{proxyRows}}\" as=\"r\" hint-placeholder-count=\"2\"><div class=\"px\"></div></sc-for>\r\n</div>\r\n</div>\r\n";
 class DCLogic{ setState(o){this.state={...this.state,...o};this.__q();} }
 
-const D = [
+const RESTO = [
   { id: 'pt', diet: 'veg', photo: true, img: 'img/pt.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIDBAUG/8QAJhAAAgEDAgYCAwAAAAAAAAAAAQIDAAQREiEFEzFBUYFhcSIykf/EABgBAAIDAAAAAAAAAAAAAAAAAAECAAME/8QAHBEAAQQDAQAAAAAAAAAAAAAAAAECEVESITFh/9oADAMBAAIRAxEAPwCywiHD7VIeaWUMzlm2IqE3CTfMLlJsIcsoM34k+cZxWyGCOdrqGTOVh1L275zv6rz9xePg2RYyKX1SFRgaceT3xWdXQWxvwjxRJJbtlaYJoUZYgnPj7+6V176ESm0e1VY8WysSW2jUHYt84pTQ2gZLZxY76SDSDI/NAKhjudz0+Rg4qyDikCWkttLZ2yrqyZAX1lvfT+0pUCvDPPdwixMPPOJnGsgn9VGwHulKUwp//9k=', kind: 'plate', name: "Paneer Tikka", sub: "Charred paneer with mint chutney", price: 260, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
   { id: 'c65', diet: 'nonveg', photo: true, img: 'img/c65.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEBv/EACoQAAEDAgQEBgMAAAAAAAAAAAECAwQAEQUSEyEUIjFBBhUjMlGRYXGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgME/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACESH/2gAMAwEAAhEDEQA/ALD096K7ocadRYKxuLgdyayuY1KK9JMhzMLblNgb/upMHDjFizJxbVHc0syAs5iBf7qQ86VueqAMxI9xUD13A6/VZ+p5XyDVMWXI1iH31JK7qBIvcW3t+aVnlOqkeGQ4+QVtSQ01y22sbilII19bsnjG9O77RRuVJ5SLbg1zs7ypuU9rKxCM5m5mQ0FZR8IVf+ntSlNIZWwzMR4wx2G2izDYB0m1KzKJPVSj3JpSlBqZv//Z', kind: 'plate', name: "Chicken 65", sub: "Spicy fried chicken with curry leaves", price: 280, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
   { id: 'hbk', diet: 'veg', photo: true, img: 'img/hbk.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAgb/xAApEAACAQIEBQMFAAAAAAAAAAABAgMABBESIVEFIjFBYRMzcQYUFdHh/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAECA//EABkRAQACAwAAAAAAAAAAAAAAAAABEQIhMf/aAAwDAQACEQMRAD8A9RNxJYY25lYjE6HlX9mon5S4Ny6OwYMMfSlIUD42rIl0l9ZStE3tBmJIwI7Y+f7UyG6t476SSWNyNUx6gHTUA9awyzm9LqlD6k9S+tIUitvbYSFSedO2+oO9Km8Vv1f7ae1zQsoIQkFWcbjxjprSnGxHHcfFBCHkSAkZQiiM4BBj5xxHXQ71lnubRlikWzhVwSciSNrr1Zdvg0pTVLFxS6W6vTcPLJI+QKcyZddlXsopSlNPH//Z', kind: 'plate', name: "Hara Bhara Kebab", sub: "", price: 220, cat: 'Starters', bg: '#5A2A1F', glow: '#775047' },
@@ -168,19 +171,111 @@ const D = [
   { id: 'vth', diet: 'veg', photo: true, img: 'img/vth.jpg', thumb: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAAmEAACAQQABgEFAAAAAAAAAAABAgMABBESBRMhMUFRYRQiI3Gh/8QAGAEAAgMAAAAAAAAAAAAAAAAAAAECAwT/xAAbEQACAgMBAAAAAAAAAAAAAAAAAQIREiFBMf/aAAwDAQACEQMRAD8A6O8u40w0v41AGkPkeiw8n0K5ji91Iyq0O0UocSAuQWPXxWtA0c8cWSskkm2rk9BkdW/eM1C4t7SKJU5azvgiSRstIG7dD4rPKTb0W1ijE4LdtbX9ws8ir9Q2xYjGT8nxSqV9GY5NNQVLYDE5yQD7pUlPQYlPh90YIjE3N2JDKG6AeyK21mF7ZtAseuCpXUgKTntjuaUo7Q+WQvIksbZxeyb3DL9kKHLfGSewHf8AlKUol6KJ/9k=', kind: 'plate', name: "Veg Thali", sub: "Dal, two vegetables, rice, roti and sweet", price: 320, cat: 'Combos', bg: '#1F4A3A', glow: '#476A5D' },
   { id: 'fcb', diet: 'nonveg', photo: false, kind: 'plate', name: "Mega Party Platter (Serves 10)", sub: "Starters, three mains, biryani, breads and desserts", price: 12499, cat: 'Combos', bg: '#1F4A3A', glow: '#476A5D' }
 ];
-const CATS = ['Starters', 'Soups', 'Snacks', 'Salads', 'Mains', 'Breads', 'Rice', 'Noodles', 'Burgers', 'Pizza', 'Sandwiches', 'Drinks', 'Shakes', 'Sweets', 'Combos'];
-const MENU = { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Your Restaurant' };
-const MONEY = new Intl.NumberFormat(MENU.locale, { style: 'currency', currency: MENU.currency, maximumFractionDigits: 0 });
+
+const RCATS = ['Starters', 'Soups', 'Snacks', 'Salads', 'Mains', 'Breads', 'Rice', 'Noodles', 'Burgers', 'Pizza', 'Sandwiches', 'Drinks', 'Shakes', 'Sweets', 'Combos'];
+
+const PAL = ['#5A2A1F', '#1F4A4A', '#2F4A1F', '#4A3A1F', '#232A5C', '#3F1F4A', '#5A1F3B', '#1F3F5A'];
+const PH = {a0: 'img/a0.jpg', a7: 'img/a7.jpg', g3: 'img/g3.jpg', g6: 'img/g6.jpg', s0: 'img/s0.jpg', s12: 'img/s12.jpg', t0: 'img/t0.jpg', t7: 'img/t7.jpg'};
+const mkItems = (pre, cats, pal, rows) => rows.map((r, i) => ({
+  id: pre + i, photo: !!PH[pre + i], img: PH[pre + i] || '', cat: r[0], name: r[1], sub: r[2] || '', price: r[3] == null ? null : r[3],
+  unit: r[4] || '', bg: pal[Math.max(0, cats.indexOf(r[0])) % pal.length]
+}));
+const SALON_C = ['Haircuts', 'Colour', 'Skin', 'Nails', 'Bridal'];
+const AUTO_C = ['Service', 'Wash & Detail', 'Protection', 'Tyres & Battery'];
+const STORE_C = ['Shirts', 'Denim', 'Footwear', 'Accessories'];
+const GYM_C = ['Memberships', 'Personal Training', 'Classes', 'Wellness'];
+const BIZ = {
+  rest: { label: 'Restaurant', menu: { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Your Restaurant', accent: '#FFD24A', noPrice: 'Ask staff' }, cats: RCATS, items: RESTO },
+  salon: { label: 'Salon', menu: { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Glow Studio Salon & Spa', accent: '#FF9EC4', noPrice: 'On request' }, cats: SALON_C, items: mkItems('s', SALON_C, ['#5A1F3B', '#4A1F5C', '#5C2A48', '#3F1F4A', '#6B2040'], [
+    ['Haircuts', 'Signature Cut & Style', 'Consultation, wash, precision cut and blow-dry by a senior stylist', 799, '/ session', 'Bestseller', '45 min'],
+    ['Haircuts', "Kids' Haircut", 'For ages 12 and under', 349, '', '', '20 min'],
+    ['Haircuts', 'Beard Sculpt & Hot Towel', '', 449, '', '', '25 min'],
+    ['Colour', 'Global Hair Colour', 'Ammonia-free colour, priced by hair length', 3499, 'onwards', '', '2 hr'],
+    ['Colour', 'Balayage with Gloss Treatment', 'Hand-painted lift with toner, shine gloss and a take-home care kit. Patch test required for first-time colour clients.', 6999, 'onwards', 'New', '3.5 hr'],
+    ['Colour', 'Root Touch-up', 'Within 4 weeks of your last colour', '₹1,499 – ₹2,299', '', '', ''],
+    ['Skin', 'Hydra Glow Facial', 'Deep cleanse, exfoliation, hydration mask and LED light therapy', 2299, '', 'Bestseller', '60 min'],
+    ['Skin', 'Skin Consultation', 'A free 15-minute analysis with our skin expert', 0, '', 'Free', '15 min'],
+    ['Skin', 'De-tan Clean-up', '', 1199, '', '', '40 min'],
+    ['Nails', 'Gel Manicure', 'Long-wear gel polish with cuticle care', 1199, '', '', '50 min'],
+    ['Nails', 'Nail Art', 'Custom design, charged per hand', 699, '/ hand', '', ''],
+    ['Nails', 'Classic Pedicure with Foot Massage', '', 1399, '', '', '60 min'],
+    ['Bridal', 'Bridal Makeup (HD)', 'Includes hair styling, draping and a trial session. Travel charges apply outside the city. Advance booking of 30 days required in wedding season.', 24999, 'onwards', 'Popular', '4 hr'],
+    ['Bridal', 'Engagement & Reception Look', 'Airbrush makeup with hair styling', 12999, '', '', '3 hr'],
+    ['Bridal', 'Pre-Wedding Package', 'Facial, manicure, pedicure and hair spa over three visits', null, '', '', '']
+  ]) },
+  auto: { label: 'Auto care', menu: { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Torque Garage', accent: '#FFA94D', noPrice: 'On request' }, cats: AUTO_C, items: mkItems('a', AUTO_C, ['#5A3A1F', '#2A3F5A', '#5A2A1F', '#3A3F4A'], [
+    ['Service', 'Basic Car Service', 'Oil and filter change with a 20-point health check', 3499, '/ visit', 'Popular', '3 hr'],
+    ['Service', 'Full Car Service', 'Includes brake cleaning, AC check, wheel balancing and a free top wash', 7499, '/ visit', '', '6 hr'],
+    ['Service', 'Bike Service', '', 899, '', '', '90 min'],
+    ['Service', 'Engine Diagnostics', 'Computer scan with a written report', null, '', '', ''],
+    ['Wash & Detail', 'Exterior Wash & Wax', 'Foam wash, hand dry and a protective wax coat', 599, '', '', '45 min'],
+    ['Wash & Detail', 'Interior Deep Clean', 'Steam clean of seats, mats, roof lining and dashboard', 1799, '', 'Bestseller', '2 hr'],
+    ['Wash & Detail', 'Premium Detailing', 'Paint decontamination, clay bar, machine polish, interior detailing and engine bay clean. Pickup and drop available within 10 km.', 9999, 'onwards', '', '1 day'],
+    ['Protection', 'Ceramic Coating (9H)', 'Five-year warranty, includes paint correction', 24999, 'onwards', 'New', '2 days'],
+    ['Protection', 'Paint Protection Film', 'Full-body self-healing film, ten-year warranty', null, '', '', ''],
+    ['Protection', 'Underbody Coating', '', 3299, '', '', ''],
+    ['Tyres & Battery', 'Tyre Replacement', 'Branded tyres with fitting, balancing and alignment', 5400, '/ tyre', '', ''],
+    ['Tyres & Battery', 'Wheel Alignment', '', 799, '', '', '40 min'],
+    ['Tyres & Battery', 'Battery Replacement', '12V, 2-year warranty, old battery exchange', 4999, '', '', '30 min']
+  ]) },
+  store: { label: 'Store', menu: { locale: 'en-US', currency: 'USD', lang: 'en', name: 'Urban Threads', accent: '#7DD3FC', noPrice: 'Ask in store' }, cats: STORE_C, items: mkItems('t', STORE_C, ['#1F3F5A', '#232A5C', '#2A4A4A', '#3F3F5A'], [
+    ['Shirts', 'Oxford Button-Down', 'Soft brushed cotton, relaxed fit. Sizes XS to XXL', 59, '', 'New'],
+    ['Shirts', 'Linen Resort Shirt', '', 64, '', 'Bestseller'],
+    ['Shirts', 'Flannel Overshirt', 'Heavyweight, brushed on both sides', 79],
+    ['Shirts', 'Stretch Poplin Shirt in Midnight Blue with Contrast Collar and Hidden Placket', 'Wrinkle-resistant and machine washable', 88],
+    ['Denim', 'Straight Fit Jeans', 'Mid-rise, 12 oz rigid denim', 89, '', 'Sale'],
+    ['Denim', 'Tapered Stretch Jeans', '', 74],
+    ['Denim', 'Denim Jacket', 'Washed twice for a worn-in feel', 119],
+    ['Footwear', 'Leather Sneakers', 'Hand-finished white leather with a cushioned insole', 135, '', 'Bestseller'],
+    ['Footwear', 'Suede Chelsea Boots', '', 160],
+    ['Footwear', 'Canvas Slip-ons', '', 45, '', 'Sale'],
+    ['Accessories', 'Woven Leather Belt', '', 39],
+    ['Accessories', 'Merino Beanie', 'One size, available in five colours', 'USD 29'],
+    ['Accessories', 'Canvas Tote', '', null]
+  ]) },
+  gym: { label: 'Gym', menu: { locale: 'en-IN', currency: 'INR', lang: 'en', name: 'Pulse Fitness', accent: '#B6F24A', noPrice: 'On request' }, cats: GYM_C, items: mkItems('g', GYM_C, ['#2F4A1F', '#1F4A4A', '#4A4A1F', '#1F3A2F'], [
+    ['Memberships', 'Monthly Pass', 'All gym floors and locker access', 2499, '/ month'],
+    ['Memberships', 'Quarterly Pass', 'Save 15% compared with paying monthly', 6299, '/ 3 months', 'Popular'],
+    ['Memberships', 'Annual Pass', 'Includes two guest passes and a body composition scan every quarter', 19999, '/ year', 'Best value'],
+    ['Personal Training', '1-on-1 Personal Training', 'A custom plan with a certified coach', 9600, '/ 12 sessions', '', '60 min'],
+    ['Personal Training', 'Partner Training', 'Train with a friend and split the cost', 6400, '/ 12 sessions'],
+    ['Personal Training', 'Free Fitness Assessment', 'Body scan and goal setting with a coach', 0, '', 'Free', '30 min'],
+    ['Classes', 'HIIT Blast', '45-minute high-intensity circuits', 600, '/ class', '', '45 min'],
+    ['Classes', 'Vinyasa Yoga', '', 500, '/ class', '', '60 min'],
+    ['Classes', 'Boxing Basics', 'Pads, footwork and conditioning for beginners', null, '', 'New'],
+    ['Wellness', 'Sports Massage', 'Deep-tissue recovery work', 1800, '', '', '45 min'],
+    ['Wellness', 'Sauna & Steam', 'Unlimited access for members', 'RS 300 / visit'],
+    ['Wellness', 'Nutrition Consultation', '', 1200, '', '', '30 min']
+  ]) }
+};
+const START = (() => { try { const m = /[?&]biz=(\w+)/.exec(window.location.search); return m && BIZ[m[1]] ? m[1] : 'rest'; } catch (e) { return 'rest'; } })();
+let B, D, CATS, MENU, MONEY;
+const applyBiz = (k) => {
+  B = BIZ[k] || BIZ.rest; D = B.items; CATS = B.cats; MENU = B.menu;
+  MONEY = new Intl.NumberFormat(MENU.locale, { style: 'currency', currency: MENU.currency, maximumFractionDigits: 0 });
+  // One standard item: image, title, price (any text) and optional subtext. Demo numbers become plain text once.
+  D.forEach((d) => {
+    if (typeof d.price === 'number') d.price = d.price === 0 ? 'Free' : MONEY.format(d.price) + (d.unit ? ' ' + d.unit : '');
+    else if (d.price == null) d.price = '';
+    delete d.unit; delete d.diet; delete d.tag; delete d.meta; delete d.kind; delete d.glow;
+  });
+};
+applyBiz(START);
+
 const nameSizeC = (s) => { const n = Array.from(s).length; return n <= 22 ? 'clamp(22px, 7.4cqw, 28px)' : (n <= 40 ? 'clamp(19px, 6.2cqw, 24px)' : (n <= 60 ? 'clamp(16px, 5.2cqw, 20px)' : 'clamp(14px, 4.4cqw, 16px)')); };
 const nameSize = (s) => { const n = Array.from(s).length; return n <= 22 ? 'clamp(26px, 8.6cqw, 36px)' : (n <= 40 ? 'clamp(22px, 7cqw, 28px)' : (n <= 60 ? 'clamp(18px, 5.8cqw, 22px)' : 'clamp(15px, 4.6cqw, 18px)')); };
 const DIET = { veg: ['#5FD068', 'Vegetarian', 'Veg'], nonveg: ['#FF6B5E', 'Non-vegetarian', 'Non-veg'], egg: ['#FFC83D', 'Contains egg', 'Egg'] };
+const hex3 = (h) => { h = String(h || '#333333').replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0); };
+const initialsOf = (s) => { const w = String(s).trim().split(/\s+/); const a = Array.from(w[0] || '?')[0] || '?'; const b = w.length > 1 ? (Array.from(w[1])[0] || '') : ''; return (a + b).toUpperCase(); };
+const RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+
 class Component extends DCLogic {
-  state = { view: 'reel', cat: 'Starters', liked: {}, wish: {}, sheet: false, pop: '', undo: null, pos: 1, hint: false, hintStep: 0, burst: '', bx: 0, by: 0, br: 0, bump: false };
+  state = { biz: START, view: 'reel', cat: CATS[0], liked: {}, wish: {}, sheet: false, cats: false, moreId: '', pop: '', undo: null, pos: 1, cpos: 1, hint: false, hintStep: 0, burst: '', bx: 0, by: 0, br: 0, bump: false };
   componentWillUnmount() { clearTimeout(this._ut); if (this._animStop) this._animStop(); }
   renderVals() {
     const s = this.state;
-    // Keep the highlighted tab centred in the tab bar whenever the category changes, however it changed
-    // (sideways swipe, tab tap, running off the end of a category, jumping from My list).
+    if (B !== BIZ[s.biz]) applyBiz(s.biz);
+    // Keep the highlighted category centred in the strip however the category changed.
     const reveal = (idx) => {
       const run = () => {
         const doc = (this.pager && this.pager.ownerDocument) || document;
@@ -194,10 +289,27 @@ class Component extends DCLogic {
       setTimeout(run, 0);
     };
     this._reveal = reveal;
+    // The browser's page scroll drives the reel (so mobile toolbars can collapse). syncDoc points the page scroll at a dish.
+    const syncDoc = (ci, di) => {
+      clearTimeout(this._sdT);
+      this._syncing = true;
+      const want = Math.max(1, D.filter((d) => d.cat === CATS[ci]).length);
+      let tries = 0;
+      const run = () => {
+        const doc = (this.pager && this.pager.ownerDocument) || document;
+        const px = doc.querySelectorAll('.px');
+        if (px.length !== want && tries++ < 30) { this._sdT = setTimeout(run, 16); return; }
+        const H = px[0] ? px[0].offsetHeight : ((doc.defaultView || window).innerHeight || 1);
+        (doc.defaultView || window).scrollTo(0, Math.max(0, di) * H);
+        this._sdT = setTimeout(() => { this._syncing = false; }, 90);
+      };
+      run();
+    };
+    this._syncDoc = syncDoc;
     const set = (o) => { if (o && o.cat && o.cat !== this.state.cat) reveal(CATS.indexOf(o.cat)); this.setState(o); };
-    const money = (n) => MONEY.format(n);
-    const reel = s.view === 'reel';
-    const flipLike = (id) => set({ liked: { ...this.state.liked, [id]: !this.state.liked[id] } });
+    const money = (n) => (n === 0 ? 'Free' : MONEY.format(n));
+    const noun = (n) => (n === 1 ? 'item' : 'items');
+        const accent = '#FFD24A';
     const flipWish = (id) => {
       const on = !this.state.wish[id];
       set({ wish: { ...this.state.wish, [id]: on }, pop: on ? id : '', bump: on });
@@ -207,15 +319,13 @@ class Component extends DCLogic {
         this._bt = setTimeout(() => this.setState({ bump: false }), 340);
       }
     };
-    // Instagram-style: a quick second tap on the picture saves the dish with a burst.
+    // Instagram-style: a quick second tap anywhere on the dish screen saves it with a burst.
     const tapPicture = (id, ev) => {
-      // a tap on any button (Save, My list) is just that button's own job, not part of a double-tap
       if (ev && ev.target && ev.target.closest && ev.target.closest('button')) { this._tapAt = 0; return; }
       const now = Date.now();
       if (this._tapId === id && now - this._tapAt < 320) {
         this._tapAt = 0;
         if (!this.state.wish[id]) flipWish(id);
-        // burst appears where the finger landed, with a random tilt like Instagram's heart
         let bx = 0, by = 0;
         try {
           const rc = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect();
@@ -233,23 +343,30 @@ class Component extends DCLogic {
         this._tapAt = now;
       }
     };
-    const mk = (d) => {
-      const lk = !!s.liked[d.id];
+    const mk = (d, i, n, ci) => {
       const ws = !!s.wish[d.id];
-      const dt = DIET[d.diet] || DIET.veg;
+      const dt = d.diet ? (DIET[d.diet] || DIET.veg) : null;
+      const len = Array.from(d.name).length;
+      const rgb = hex3(d.bg).map((v) => Math.round(v * 0.36 + 9));
+      const gl = hex3(d.glow || d.bg).map((v) => Math.min(255, Math.round(v * 0.9 + 40)));
+      const hasTag = !!d.tag;
+      const hasMeta = !!d.meta;
+      const hasMore = len > 34 || Array.from(d.sub || '').length > 90;
       return {
-        ...d, tap: (ev) => tapPicture(d.id, ev), bursting: s.burst === d.id, bx: s.bx, by: s.by, br: s.br, pop: s.pop === d.id ? 'pop' : '', nm: nameSize(d.name), nmc: nameSizeC(d.name), isLong: Array.from(d.name).length > 60, notLong: Array.from(d.name).length <= 60, ncl: Array.from(d.name).length > 40 ? 3 : 2, lang: d.lang || MENU.lang, dir: /[֐-ࣿיִ-﷿ﹰ-﻿]/.test(d.name) ? 'rtl' : 'ltr', hasSub: !!d.sub, hasPhoto: d.photo, noPhoto: !d.photo, priceText: d.price == null ? '' : money(d.price), hasPrice: d.price != null, liked: lk, wished: ws,
-        dietColor: dt[0], dietLabel: dt[1], dietShort: dt[2],
-        wishText: ws ? 'Saved' : 'Save',
-        heartFill: lk ? '#FF3B5C' : 'none', heartStroke: lk ? '#FF3B5C' : '#FFFFFF', listStroke: lk ? '#FF3B5C' : '#231A12',
-        wishFill: ws ? '#FFFFFF' : 'none', wishFillList: ws ? '#231A12' : 'none',
-        isCurry: d.kind === 'curry', isDosa: d.kind === 'dosa', isBiryani: d.kind === 'biryani', isLassi: d.kind === 'lassi', isJamun: d.kind === 'jamun', isCup: d.kind === 'cup', isBread: d.kind === 'bread', isBurger: d.kind === 'burger', isPizza: d.kind === 'pizza', isNoodles: d.kind === 'noodles', isSandwich: d.kind === 'sandwich', isPlate: d.kind === 'plate',
-        likeLabel: (lk ? 'Unlike ' : 'Like ') + d.name,
+        ...d, tap: (ev) => tapPicture(d.id, ev), bursting: s.burst === d.id, bx: s.bx, by: s.by, br: s.br, pop: s.pop === d.id ? 'pop' : '',
+        nm: nameSize(d.name), nmc: nameSizeC(d.name), lang: d.lang || MENU.lang, dir: RTL.test(d.name) ? 'rtl' : 'ltr',
+        hasSub: !!d.sub, hasPhoto: !!d.photo, noPhoto: !d.photo, initials: initialsOf(d.name),
+        tint: 'rgb(' + rgb.join(',') + ')', tint0: 'rgba(' + rgb.join(',') + ',0)', glowC: 'rgba(' + gl.join(',') + ',.42)',
+        hasPrice: !!String(d.price || '').trim(), priceText: String(d.price || '').trim(),
+        hasMore,
+        cue: i === n - 1 && CATS.length > 1 ? 'Next: ' + CATS[(ci + 1) % CATS.length] : (i === 0 && n > 1 ? 'Swipe up for next' : ''), hasCue: (i === n - 1 && CATS.length > 1) || (i === 0 && n > 1),
+        wished: ws, wishText: ws ? 'Saved' : 'Save', wishFill: ws ? 'currentColor' : 'none',
+        saveStyle: ws ? 'background:' + accent + ';color:#17120A;border:1px solid transparent;' : 'background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);',
         wishLabel: (ws ? 'Remove from my list: ' : 'Save to my list: ') + d.name,
-        like: () => flipLike(d.id), wish: () => flipWish(d.id)
+        wish: () => flipWish(d.id), openMore: () => set({ moreId: d.id })
       };
     };
-    const panels = CATS.map((c) => ({ cat: c, dishes: D.filter((d) => d.cat === c).map(mk) }));
+    const panels = CATS.map((c, ci) => { const list = D.filter((d) => d.cat === c); return { cat: c, dishes: list.map((d, i) => mk(d, i, list.length, ci)) }; });
     const showUndo = (ids, text) => {
       clearTimeout(this._ut);
       set({ undo: { ids, text } });
@@ -265,12 +382,13 @@ class Component extends DCLogic {
         pg.scrollTo({ left: ci * pg.clientWidth, behavior: 'auto' });
         const panel = pg.children[ci];
         if (panel) panel.scrollTo({ top: di * panel.clientHeight, behavior: 'auto' });
+        syncDoc(ci, di);
       }, 0);
     };
     const lines = D.filter((d) => s.wish[d.id]).map((d) => {
-      const dt = DIET[d.diet] || DIET.veg;
+      const dt = d.diet ? (DIET[d.diet] || DIET.veg) : null;
       return {
-        name: d.name, dir: /[֐-ࣿיִ-﷿ﹰ-﻿]/.test(d.name) ? 'rtl' : 'ltr', priceText: d.price == null ? 'Ask staff' : money(d.price), dietColor: dt[0], dietLabel: dt[1], dietShort: dt[2],
+        name: d.name, dir: RTL.test(d.name) ? 'rtl' : 'ltr', priceText: String(d.price || '').trim(),
         goLabel: 'Go to ' + d.name, removeLabel: 'Remove ' + d.name + ' from my list',
         go: () => jumpTo(d),
         remove: () => { set({ wish: { ...this.state.wish, [d.id]: false } }); showUndo([d.id], d.name + ' removed'); }
@@ -279,70 +397,173 @@ class Component extends DCLogic {
     const count = lines.length;
     const total = D.reduce((a, d) => a + (s.wish[d.id] && d.price != null ? d.price : 0), 0);
     const unpriced = D.filter((d) => s.wish[d.id] && d.price == null).length;
-    const goTo = (c, ev) => {
+    const goTo = (c, ev, instant) => {
       set({ cat: c });
       const pg = this.pager || (ev && ev.currentTarget && ev.currentTarget.ownerDocument.getElementById('reel-pager'));
-      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (pg) pg.scrollTo({ left: CATS.indexOf(c) * pg.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+      const calm = instant || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (pg) {
+        const idx = CATS.indexOf(c);
+        pg.scrollTo({ left: idx * pg.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+        if (instant && pg.children[idx]) pg.children[idx].scrollTop = 0;
+      }
     };
     const chips = CATS.map((c) => ({
       label: c, active: s.cat === c, pick: (ev) => goTo(c, ev),
-      style: s.cat === c ? 'background:#FFD24A;color:#231A12;' : (reel ? 'background:rgba(255,255,255,.18);color:#fff;' : 'background:#fff;color:#231A12;box-shadow:inset 0 0 0 1px #E6DAC6;')
+      style: s.cat === c ? 'background:rgba(255,255,255,.14);color:' + accent + ';box-shadow:inset 0 0 0 1px ' + accent + ';' : 'background:transparent;color:rgba(255,255,255,.78);'
     }));
+    const catCount = (c) => D.filter((d) => d.cat === c).length;
+    const catRows = CATS.map((c) => ({
+      label: c, countText: catCount(c) + ' ' + noun(catCount(c)), active: s.cat === c,
+      bg: s.cat === c ? 'rgba(255,255,255,.07)' : 'transparent',
+      pick: (ev) => { set({ cats: false }); goTo(c, ev, true); }
+    }));
+    const useBiz = (k) => {
+      applyBiz(k);
+      this.setState({ biz: k, cat: CATS[0], wish: {}, liked: {}, pos: 1, cpos: 1, sheet: false, cats: false, moreId: '', undo: null });
+      setTimeout(() => {
+        const pg = this.pager || document.getElementById('reel-pager');
+        if (pg) { pg.scrollLeft = 0; Array.from(pg.children).forEach((ch) => { ch.scrollTop = 0; }); }
+        syncDoc(0, 0);
+        if (this._reveal) this._reveal(0);
+      }, 40);
+    };
+    const moreD = s.moreId ? D.find((x) => x.id === s.moreId) : null;
+    const more = moreD ? mk(moreD, 0, 1, 0) : { name: '', dir: 'ltr', hasPrice: false, hasSub: false, saveStyle: '', wishFill: 'none', wishText: 'Save', wish: () => {} };
+    const pos = Math.min(s.pos, D.length);
+    const proxyRows = Array.from({ length: Math.max(1, catCount(s.cat)) }, (_, i) => ({ i }));
+    const modal = !!(s.sheet || s.cats || s.moreId);
+    try { const dd = (this.pager && this.pager.ownerDocument) || document; dd.documentElement.style.overflow = modal ? 'hidden' : ''; } catch (e) { /* ignore */ }
+    const catN = catCount(s.cat);
     return {
-      isReel: true, panels, chips, lines, count, hasCount: count > 0,
-      countText: count + (count === 1 ? ' dish' : ' dishes'), totalText: money(total), totalLabel: unpriced > 0 ? 'Estimated total (' + unpriced + ' unpriced)' : 'Estimated total',
+      isReel: true, proxyRows, panels, chips, lines, count, hasCount: count > 0, accent,
+      countText: count + ' ' + noun(count), 
       hintOn: s.hint, hintS0: s.hintStep === 0, hintS1: s.hintStep === 1, hintS2: s.hintStep === 2,
-      hintText: ['Swipe up for the next dish', 'Swipe sideways to change category', 'Double-tap anywhere to save a dish'][s.hintStep] || '',
+      hintText: ['Swipe up for the next item', 'Swipe sideways to change category', 'Double-tap anywhere to save an item'][s.hintStep] || '',
       hintD0: s.hintStep === 0 ? 1 : 0.35, hintD1: s.hintStep === 1 ? 1 : 0.35, hintD2: s.hintStep === 2 ? 1 : 0.35,
-      restName: MENU.name, posNum: Math.min(s.pos, D.length), posTotal: D.length, posPct: Math.round(Math.min(s.pos, D.length) / D.length * 1000) / 10, posAria: 'Dish ' + Math.min(s.pos, D.length) + ' of ' + D.length,
-      listCountLabel: 'My list', listAria: count > 0 ? 'Open my list, ' + count + (count === 1 ? ' dish saved' : ' dishes saved') : 'Open my list', countBadge: count > 99 ? '99+' : String(count),
+      restName: MENU.name, posNum: pos, posTotal: D.length, posPct: Math.round(pos / D.length * 1000) / 10, posAria: 'Item ' + pos + ' of ' + D.length,
+      curCat: s.cat, cpos: Math.min(s.cpos, catN || 1), catN, catAria: 'Choose a category. Now showing ' + s.cat + ', item ' + Math.min(s.cpos, catN || 1) + ' of ' + catN,
+      catRows, cats: s.cats, catsSub: D.length + ' ' + noun(D.length) + ' across ' + CATS.length + ' categories',
+      openCats: () => set({ cats: true }), closeCats: () => set({ cats: false }),
+      moreOpen: !!moreD, more, closeMore: () => set({ moreId: '' }),
+      listAria: count > 0 ? 'Open my list, ' + count + ' ' + noun(count) + ' saved' : 'Open my list', countBadge: count > 99 ? '99+' : String(count),
       bumpClass: s.bump ? 'bump' : '',
       hasLines: count > 0, noLines: count === 0, sheet: s.sheet,
       hasUndo: !!s.undo, undoText: s.undo ? s.undo.text : '',
       undoRemove: () => { const u = this.state.undo; if (!u) return; clearTimeout(this._ut); const w = { ...this.state.wish }; u.ids.forEach((id) => { w[id] = true; }); set({ wish: w, undo: null }); },
       clearAll: () => { const ids = D.filter((x) => this.state.wish[x.id]).map((x) => x.id); set({ wish: {} }); showUndo(ids, 'List cleared'); },
-      ink: reel ? '#FFFFFF' : '#231A12',
-      headerBg: reel ? 'linear-gradient(rgba(10,6,4,.7),rgba(10,6,4,0))' : '#FBF6EE',
       setPager: (el) => {
         this.pager = el;
         if (el && !this._hintInit) {
           this._hintInit = true;
-          let seen = false;
-          try { seen = !!window.localStorage.getItem('cravely_hint_v1') && !/[?&]hint=1/.test(window.location.search); } catch (e) { seen = false; }
-          if (!seen) {
+          let visits = 0, forced = false;
+          try { visits = parseInt(window.localStorage.getItem('cravely_hint_v2') || '0', 10) || 0; forced = /[?&]hint=1/.test(window.location.search); } catch (e) { visits = 0; }
+          if (visits < 3 || forced) {
             const doc = el.ownerDocument;
+            const win = doc.defaultView || window;
+            const t0 = Date.now();
             const timers = [];
-            const evs = ['touchstart', 'wheel', 'pointerdown', 'keydown'];
-            const dismiss = () => {
-              timers.forEach(clearTimeout);
-              evs.forEach((n) => doc.removeEventListener(n, dismiss, true));
-              this.setState({ hint: false });
-              try { window.localStorage.setItem('cravely_hint_v1', '1'); } catch (e) { /* ignore */ }
+            let done = false;
+            const learned = () => { if (Date.now() - t0 > 1200) fin(true); };
+            const off = () => {
+              win.removeEventListener('scroll', learned);
+              el.removeEventListener('scroll', learned);
+              ['wheel', 'touchmove', 'keydown'].forEach((n) => doc.removeEventListener(n, fin2, true));
             };
-            evs.forEach((n) => doc.addEventListener(n, dismiss, { capture: true, passive: true }));
-            timers.push(setTimeout(() => this.setState({ hint: true, hintStep: 0 }), 1100));
-            timers.push(setTimeout(() => this.setState({ hintStep: 1 }), 1100 + 3000));
-            timers.push(setTimeout(() => this.setState({ hintStep: 2 }), 1100 + 6000));
-            timers.push(setTimeout(dismiss, 1100 + 9500));
+            const fin = (didSwipe) => {
+              if (done) return;
+              done = true;
+              timers.forEach(clearTimeout);
+              off();
+              this.setState({ hint: false });
+              try { window.localStorage.setItem('cravely_hint_v2', String(didSwipe ? 3 : visits + 1)); } catch (e) { /* ignore */ }
+            };
+            const fin2 = () => fin(true);
+            // Only a real swipe, wheel turn or key press ends the hint, not the first touch (phones touch the page straight away).
+            win.addEventListener('scroll', learned, { passive: true });
+            el.addEventListener('scroll', learned, { passive: true });
+            ['wheel', 'touchmove', 'keydown'].forEach((n) => doc.addEventListener(n, fin2, { capture: true, passive: true }));
+            timers.push(setTimeout(() => { if (!done) this.setState({ hint: true, hintStep: 0 }); }, 900));
+            timers.push(setTimeout(() => this.setState({ hintStep: 1 }), 900 + 3000));
+            timers.push(setTimeout(() => this.setState({ hintStep: 2 }), 900 + 6000));
+            timers.push(setTimeout(() => fin(false), 900 + 9500));
           }
+        }
+        if (el && !this._doc) {
+          this._doc = true;
+          const win = el.ownerDocument.defaultView || window;
+          try { if ('scrollRestoration' in win.history) win.history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+          let raf = 0;
+          const apply = () => {
+            raf = 0;
+            if (this._syncing || this._inner) return;
+            const ci = Math.max(0, Math.min(CATS.length - 1, CATS.indexOf(this.state.cat)));
+            const p = el.children[ci];
+            if (!p) return;
+            const px = el.ownerDocument.querySelector('.px');
+            const H = (px && px.offsetHeight) || win.innerHeight || 1;
+            p.scrollTop = win.scrollY * ((p.clientHeight || 1) / H);
+          };
+          win.addEventListener('scroll', () => { if (!raf) raf = win.requestAnimationFrame(apply); }, { passive: true });
+          // Mouse wheel / trackpad: one item per flick (native snapping alone snaps small wheel steps back).
+          let wgp = { t: 0, lock: 0, fired: false };
+          el.addEventListener('wheel', (ev) => {
+            if (this._inner) return;
+            if (Math.abs(ev.deltaY) <= Math.abs(ev.deltaX) || Math.abs(ev.deltaY) < 4) return;
+            if (this.state.sheet || this.state.cats || this.state.moreId) return;
+            ev.preventDefault();
+            const nw = Date.now();
+            if (nw - wgp.t > 140) wgp.fired = false;
+            wgp.t = nw;
+            if (wgp.fired || nw < wgp.lock) return;
+            const px = el.ownerDocument.querySelectorAll('.px');
+            const H = (px[0] && px[0].offsetHeight) || win.innerHeight || 1;
+            const cur = Math.round(win.scrollY / H);
+            const target = cur + (ev.deltaY > 0 ? 1 : -1);
+            wgp.fired = true;
+            if (target < 0 || target > px.length - 1) return; // the end-of-category handler wraps around
+            wgp.lock = nw + 420;
+            win.scrollTo({ top: target * H, behavior: 'smooth' });
+          }, { passive: false });
+          // If the host page will not let the document scroll, fall back to scrolling each category on its own.
+          setTimeout(() => {
+            try {
+              const d = el.ownerDocument;
+              const bad = (n) => { const o = getComputedStyle(n).overflowY; return o === 'hidden' || o === 'clip'; };
+              if (bad(d.documentElement) || bad(d.body)) {
+                this._inner = true;
+                d.documentElement.classList.add('cv-inner');
+              }
+            } catch (e) { /* ignore */ }
+          }, 700);
+          // Rotation / toolbar changes: keep the same dish in view.
+          let rz = 0;
+          win.addEventListener('resize', () => {
+            clearTimeout(rz);
+            rz = setTimeout(() => {
+              const ci = Math.max(0, CATS.indexOf(this.state.cat));
+              const p = el.children[ci];
+              const di = p ? Math.round(p.scrollTop / (p.clientHeight || 1)) : 0;
+              el.style.scrollSnapType = 'none'; el.scrollLeft = ci * (el.clientWidth || 1); el.style.scrollSnapType = '';
+              if (p) p.scrollTop = di * (p.clientHeight || 0);
+              syncDoc(ci, di);
+            }, 120);
+          });
         }
         if (el && !this._track) {
           this._track = true;
-          // Where am I in the whole menu: dish number across every category, kept up to date while scrolling.
-          const starts = [];
-          let acc = 0;
-          CATS.forEach((c) => { starts.push(acc); acc += D.filter((d) => d.cat === c).length; });
+          // Where am I: item number across the whole menu and inside the current category, kept up to date while scrolling.
           let tt = 0;
           const trackNow = () => {
             const w = el.clientWidth || 1;
             const ci = Math.max(0, Math.min(CATS.length - 1, Math.round(el.scrollLeft / w)));
             const p = el.children[ci];
             if (!p) return;
+            let acc = 0;
+            for (let i = 0; i < ci; i++) acc += D.filter((d) => d.cat === CATS[i]).length;
             const n = p.querySelectorAll('section').length || 1;
             const di = Math.max(0, Math.min(n - 1, Math.round(p.scrollTop / (p.clientHeight || 1))));
-            const pos = starts[ci] + di + 1;
-            if (pos !== this.state.pos) this.setState({ pos });
+            const pos2 = acc + di + 1;
+            if (pos2 !== this.state.pos || di + 1 !== this.state.cpos) this.setState({ pos: pos2, cpos: di + 1 });
           };
           const trackSoon = () => { if (!tt) tt = setTimeout(() => { tt = 0; trackNow(); }, 30); };
           el.addEventListener('scroll', trackSoon, true);
@@ -357,7 +578,9 @@ class Component extends DCLogic {
           // "On the last/first dish", with room for a dish that is still easing into place after the previous swipe.
           const atEnd = (p) => p.scrollHeight - (p.scrollTop + p.clientHeight) < 0.6 * (p.clientHeight || 1);
           const atStart = (p) => p.scrollTop < 0.6 * (p.clientHeight || 1);
-          const go = (dir) => {
+          const go = (dir, axis) => {
+            const horiz = axis === 'x';
+            const AX = horiz ? 'translateX' : 'translateY';
             const now = Date.now();
             if (this._navLock && now < this._navLock) return;
             this._navLock = now + 750;
@@ -368,9 +591,10 @@ class Component extends DCLogic {
             const cur = el.children[ci];
             const next = el.children[ni];
             const finish = () => {
-              if (next) next.scrollTop = dir > 0 ? 0 : next.scrollHeight;
+              const nn = Math.max(1, D.filter((d) => d.cat === CATS[ni]).length); const ndi = (dir > 0 || horiz) ? 0 : nn - 1; if (next) next.scrollTop = ndi * (next.clientHeight || 0);
               if (this._reveal) this._reveal(ni);
               this.setState({ cat: CATS[ni] });
+              if (this._syncDoc) this._syncDoc(ni, ndi);
               el.style.scrollSnapType = 'none';
               el.scrollLeft = ni * w;
               el.style.scrollSnapType = '';
@@ -392,16 +616,37 @@ class Component extends DCLogic {
             const ease = 'cubic-bezier(.32,.72,.2,1)', ms = 520;
             const from = dir > 0 ? '100%' : '-100%', out = dir > 0 ? '-100%' : '100%';
             next.style.willChange = 'transform';
-            ghost.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + out + ')' }], { duration: ms, easing: ease, fill: 'forwards' });
-            const inc = next.animate([{ transform: 'translateY(' + from + ')' }, { transform: 'translateY(0)' }], { duration: ms, easing: ease });
+            ghost.animate([{ transform: (AX + '(0)') }, { transform: (AX + '(' + out + ')') }], { duration: ms, easing: ease, fill: 'forwards' });
+            let inc;
+            if (horiz) {
+              // sideways: animate a copy too, so a transformed panel never changes the pager's scrollable width
+              const g2 = next.cloneNode(true);
+              g2.style.cssText = next.style.cssText + ';position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;scroll-snap-type:none;will-change:transform';
+              ov.appendChild(g2);
+              g2.scrollTop = next.scrollTop;
+              inc = g2.animate([{ transform: AX + '(' + from + ')' }, { transform: AX + '(0)' }], { duration: ms, easing: ease, fill: 'forwards' });
+            } else {
+              inc = next.animate([{ transform: AX + '(' + from + ')' }, { transform: AX + '(0)' }], { duration: ms, easing: ease });
+            }
             const done = () => { ov.remove(); next.style.willChange = ''; };
             inc.onfinish = done; inc.oncancel = done;
             setTimeout(done, ms + 150);
           };
           // A wheel/trackpad gesture is a burst of events. Judge it by where it STARTED, so one decisive flick
           // on the last dish crosses straight away, while a flick that merely arrives there cannot skip past it.
+          this._go = go;
+          const atL = () => el.scrollLeft < 0.15 * (el.clientWidth || 1);
+          const atR = () => el.scrollWidth - (el.scrollLeft + el.clientWidth) < 0.15 * (el.clientWidth || 1);
+          let wgx = { t: 0, l: false, r: false };
           let wg = { t: 0, end: false, start: false };
           el.addEventListener('wheel', (ev) => {
+            if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && Math.abs(ev.deltaX) >= 8) {
+              const nw = Date.now();
+              if (nw - wgx.t > 140) { wgx.l = atL(); wgx.r = atR(); }
+              wgx.t = nw;
+              if (ev.deltaX > 0 && wgx.r) go(1, 'x'); else if (ev.deltaX < 0 && wgx.l) go(-1, 'x');
+              return;
+            }
             if (Math.abs(ev.deltaY) < Math.abs(ev.deltaX) || Math.abs(ev.deltaY) < 8) return;
             const p = panelOf(ev.target);
             if (!p) return;
@@ -415,7 +660,7 @@ class Component extends DCLogic {
           el.addEventListener('touchstart', (ev) => {
             const p = panelOf(ev.target);
             const t = ev.touches[0];
-            t0 = p && t ? { y: t.clientY, x: t.clientX, end: atEnd(p), start: atStart(p) } : null;
+            t0 = p && t ? { y: t.clientY, x: t.clientX, end: atEnd(p), start: atStart(p), l: atL(), r: atR() } : null;
           }, { passive: true });
           el.addEventListener('touchmove', (ev) => {
             if (!t0 || t0.fired) return;
@@ -425,6 +670,9 @@ class Component extends DCLogic {
             if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx) * 1.3) {
               if (dy < 0 && t0.end) { t0.fired = true; go(1); }
               else if (dy > 0 && t0.start) { t0.fired = true; go(-1); }
+            } else if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+              if (dx > 0 && t0.l) { t0.fired = true; go(-1, 'x'); }
+              else if (dx < 0 && t0.r) { t0.fired = true; go(1, 'x'); }
             }
           }, { passive: true });
           el.addEventListener('touchend', (ev) => {
@@ -434,12 +682,17 @@ class Component extends DCLogic {
             if (Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx) * 1.2) {
               if (dy < 0 && t0.end) go(1);
               else if (dy > 0 && t0.start) go(-1);
+            } else if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              if (dx > 0 && t0.l) go(-1, 'x');
+              else if (dx < 0 && t0.r) go(1, 'x');
             }
             t0 = null;
           }, { passive: true });
           el.addEventListener('keydown', (ev) => {
             const p = panelOf(ev.target) || el.children[Math.round(el.scrollLeft / (el.clientWidth || 1))];
             if (!p) return;
+            if (ev.key === 'ArrowRight' && atR()) { go(1, 'x'); return; }
+            if (ev.key === 'ArrowLeft' && atL()) { go(-1, 'x'); return; }
             if ((ev.key === 'ArrowDown' || ev.key === 'PageDown') && atEnd(p)) go(1);
             else if ((ev.key === 'ArrowUp' || ev.key === 'PageUp') && atStart(p)) go(-1);
           });
@@ -472,7 +725,8 @@ class Component extends DCLogic {
         window.addEventListener('resize', soon);
         el.ownerDocument.documentElement.classList.add('cv-anim');
         mark(); setTimeout(mark, 120); setTimeout(mark, 600); setTimeout(mark, 1500);
-        this._animStop = () => { el.removeEventListener('scroll', soon, true); window.removeEventListener('resize', soon); };
+        this._animIv = setInterval(mark, 300);
+        this._animStop = () => { clearInterval(this._animIv); el.removeEventListener('scroll', soon, true); window.removeEventListener('resize', soon); };
       },
       onPager: (ev) => {
         const w = ev.target.clientWidth || 1;
@@ -480,6 +734,8 @@ class Component extends DCLogic {
         const c = CATS[idx];
         if (c && c !== this.state.cat) {
           set({ cat: c });
+          const pp = ev.target.children[idx];
+          syncDoc(idx, pp ? Math.round(pp.scrollTop / (pp.clientHeight || 1)) : 0);
         }
       },
       pDown: (ev) => {
@@ -505,6 +761,14 @@ class Component extends DCLogic {
         const dx = ev.clientX - d.x;
         const w = d.el.clientWidth || 1;
         const base = Math.round(d.sl / w);
+        if (this._go && ((base >= CATS.length - 1 && dx < -60) || (base <= 0 && dx > 60))) {
+          try { d.el.releasePointerCapture(d.id); } catch (e) { /* ignore */ }
+          d.el.style.scrollSnapType = '';
+          this.suppress = true;
+          setTimeout(() => { this.suppress = false; }, 80);
+          this._go(dx < 0 ? 1 : -1, 'x');
+          return;
+        }
         const target = Math.max(0, Math.min(CATS.length - 1, dx < -60 ? base + 1 : (dx > 60 ? base - 1 : base)));
         try { d.el.releasePointerCapture(d.id); } catch (e) { /* ignore */ }
         d.el.style.scrollSnapType = '';
