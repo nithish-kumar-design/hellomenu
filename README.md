@@ -1,4 +1,4 @@
-# Cravely - diner menu
+# ScrollMyMenu - diner menu
 
 A static page: `index.html` plus `img/` (no build step, no dependencies). Served by GitHub Pages at https://nithish-kumar-design.github.io/hellomenu/
 
